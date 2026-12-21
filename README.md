@@ -472,28 +472,15 @@ python run_secure.py decrypt <결과.enc> <풀 폴더>   # 내 PC에서 결과 �
 
 ### AI 모델링, 데이터 처리, 분석
 
-<img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="PYTHON">
-<img src="https://img.shields.io/badge/PYTORCH-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PYTORCH">
-<img src="https://img.shields.io/badge/SCIKIT--LEARN-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="SCIKIT-LEARN">
-<img src="https://img.shields.io/badge/NUMPY-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NUMPY">
-<img src="https://img.shields.io/badge/PANDAS-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="PANDAS">
-<img src="https://img.shields.io/badge/MATPLOTLIB-11557C?style=for-the-badge" alt="MATPLOTLIB">
-<img src="https://img.shields.io/badge/JUPYTER-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="JUPYTER">
+<img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="PYTHON"> <img src="https://img.shields.io/badge/PYTORCH-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PYTORCH"> <img src="https://img.shields.io/badge/SCIKIT--LEARN-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="SCIKIT-LEARN"> <img src="https://img.shields.io/badge/NUMPY-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NUMPY"> <img src="https://img.shields.io/badge/PANDAS-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="PANDAS"> <img src="https://img.shields.io/badge/MATPLOTLIB-11557C?style=for-the-badge" alt="MATPLOTLIB"> <img src="https://img.shields.io/badge/JUPYTER-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="JUPYTER">
 
 ### GPU 학습 환경, 원격 실행, 보안
 
-<img src="https://img.shields.io/badge/ELICE%20CLOUD-5C2D91?style=for-the-badge" alt="ELICE CLOUD">
-<img src="https://img.shields.io/badge/NVIDIA%20A100%20MIG-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA A100 MIG">
-<img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA">
-<img src="https://img.shields.io/badge/OPENSSH-000000?style=for-the-badge&logo=openssh&logoColor=white" alt="OPENSSH">
-<img src="https://img.shields.io/badge/AES--256--GCM-0A66C2?style=for-the-badge" alt="AES-256-GCM">
-<img src="https://img.shields.io/badge/SHA--256-334155?style=for-the-badge" alt="SHA-256">
-<img src="https://img.shields.io/badge/TKINTER-3776AB?style=for-the-badge" alt="TKINTER">
+<img src="https://img.shields.io/badge/ELICE%20CLOUD-5C2D91?style=for-the-badge" alt="ELICE CLOUD"> <img src="https://img.shields.io/badge/NVIDIA%20A100%20MIG-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA A100 MIG"> <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA"> <img src="https://img.shields.io/badge/OPENSSH-000000?style=for-the-badge&logo=openssh&logoColor=white" alt="OPENSSH"> <img src="https://img.shields.io/badge/AES--256--GCM-0A66C2?style=for-the-badge" alt="AES-256-GCM"> <img src="https://img.shields.io/badge/SHA--256-334155?style=for-the-badge" alt="SHA-256"> <img src="https://img.shields.io/badge/TKINTER-3776AB?style=for-the-badge" alt="TKINTER">
 
 ### 구조해석, 설계 (데이터 생성 쪽)
 
-<img src="https://img.shields.io/badge/MIDAS%20NFX-1E40AF?style=for-the-badge" alt="MIDAS NFX">
-<img src="https://img.shields.io/badge/CATIA%20V5-005386?style=for-the-badge" alt="CATIA V5">
+<img src="https://img.shields.io/badge/MIDAS%20NFX-1E40AF?style=for-the-badge" alt="MIDAS NFX"> <img src="https://img.shields.io/badge/CATIA%20V5-005386?style=for-the-badge" alt="CATIA V5">
 
 ### Common
 
