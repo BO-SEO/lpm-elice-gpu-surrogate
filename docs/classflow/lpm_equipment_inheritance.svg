@@ -1,0 +1,1362 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4270" height="3820" viewBox="0 0 4270 3820">
+<rect id="background" x="0" y="0" width="4270" height="3820" fill="#F8FAFC"/>
+<g id="bg">
+</g>
+<g id="title">
+<rect x="0" y="0" width="4270" height="124" fill="#14532D"/>
+<text x="60.0" y="58.0" font-family="'Noto Sans KR', sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">LPM 장비연동(SECS/GEM) · 앱 어댑터  ·  클래스 상속 · 호출 구조</text>
+<text x="60.0" y="96.0" font-family="'Noto Sans KR', sans-serif" font-size="18" font-weight="500" fill="#9BD4B1">secsgem 0.3.0 GEM 핸들러를 상속한 가상 장비 · 호스트 → 다중 장비 디스패처  ·  EquipmentAdapter(ABC) 로 장비를 같은 모양으로 붙이는 앱 구조</text>
+<text x="4160.0" y="50.0" font-family="'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="end">박보서</text>
+<text x="4092.8" y="50.0" font-family="'Noto Sans KR', sans-serif" font-size="14" font-weight="400" fill="#BBF7D0" text-anchor="end">만든 사람</text>
+<text x="4160.0" y="80.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#BBF7D0" text-anchor="end">기술: Python · secsgem 0.3.0(HSMS · GEM) · http.server · threading · subprocess · abc · tkinter</text>
+<text x="4160.0" y="101.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#BBF7D0" text-anchor="end">#01~#14 = 파일 번호  ·  짝 그림: LPM_AI대리모델_클래스플로우.svg(해석 → 대리모델 → 엘리스 GPU)</text>
+</g>
+<g id="legend">
+<rect x="63" y="164" width="4120" height="262" rx="14" fill="#0F172A" fill-opacity="0.05"/>
+<rect x="60" y="160" width="4120" height="262" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="84.0" y="196.0" font-family="'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#0F172A">표기 규칙</text>
+<text x="174.5" y="196.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#475569">카드 1개 = 파일 1개 (make_classflow 와 같은 카드)  ·  위 = 상속 계층 한눈에, 아래 = 파일별 메서드 · 호출</text>
+<text x="84.0" y="228.0" font-family="'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#0F172A">카드 읽는 법</text>
+<text x="84.0" y="258.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class Handler</text>
+<path d="M187.5,254 H201.5" stroke="#7C3AED" stroke-width="1.6"/><path d="M211.5,254 L201.5,248.5 L201.5,259.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/><rect x="215.5" y="244" width="237.5" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="223.5" y="258.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">http.server</text>
+<text x="291.2" y="258.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">BaseHTTPRequestHandler</text>
+<text x="510.0" y="258.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">─▷ 점선 칩 = 외부 · 내장 부모(출처 모듈)  ·  class X(Parent) = 프로젝트 안 부모 → 보라 선으로 이어 그림</text>
+<text x="84.0" y="288.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s02f41</text>
+<text x="164.0" y="288.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(…)</text>
+<text x="196.5" y="288.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="510.0" y="288.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">▲ 재정의(secsgem · http) = 라이브러리 부모 메서드를 덮어씀(.venv 의 dir() 과 이름 대조)  ·  ▲ 재정의 = 프로젝트 부모 메서드  ·  ▲ 추상 구현 = @abstractmethod 를 채움  ·  super() = 부모 것도 부름  ·  __init__ 은 표시 생략</text>
+<text x="84.0" y="318.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s05f01</text>
+<text x="171.0" y="318.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ disp.on_alarm · rec.event</text>
+<text x="510.0" y="318.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">회색 '→ 속성.메서드' = 다른 클래스 객체의 메서드 호출(속성의 클래스는 생성자 대입 · main() 생성 코드로 확인)  ·  카드 안 회색 화살표 = 같은 파일 안 호출 · 생성(Spool(…) · raise NotConnected(…) 포함)</text>
+<text x="84.0" y="348.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 메서드 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">6</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: ready · …</tspan></text>
+<text x="510.0" y="348.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">접은 메서드 이름 · [←N] = 이 파일을 import 하는 프로젝트 파일 수(백업 · 보관 · 가상환경 제외) · 초록 테두리 + [자동화] = 명령 한 번에 프로세스를 띄워 시험 전체를 돌리는 파일</text>
+<rect x="84" y="366" width="230" height="22" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/><path d="M92,375 H103 M92,379 H103" stroke="#0F766E" stroke-width="1.6"/><path d="M108,377 L102,372 L102,382 Z" fill="#0F766E"/><text x="114.0" y="381.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#115E59">#06 lpm_host.py  subprocess</text>
+<text x="510.0" y="380.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">이중선 칩 = 프로세스 실행(subprocess) — 받는 카드가 여러 개라 선 없이 카드 번호로만 표시</text>
+<line x1="2630" y1="220" x2="2630" y2="398" stroke="#E2E8F0"/>
+<text x="2660.0" y="228.0" font-family="'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#0F172A">선</text>
+<path d="M2660,258 H2770" stroke="#7C3AED" stroke-width="1.8"/><path d="M2782,258 L2770,252 L2770,264 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="2810.0" y="262.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">보라 실선 + 속 빈 삼각형 = 상속(UML 일반화) · 머리 = 부모</text>
+<path d="M2660,294 H2772" stroke="#0F766E" stroke-width="1.8"/><circle cx="2660" cy="294" r="2.8" fill="#0F766E"/><path d="M2782,294 L2773,289.5 L2773,298.5 Z" fill="#0F766E"/>
+<text x="2810.0" y="298.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">실선 ▶ = import 후 호출 · 칩에서 출발 · 색 = 머리 쪽 폴더</text>
+<path d="M2660,330 H2772" stroke="#C2410C" stroke-width="1.9" stroke-dasharray="7 4"/><circle cx="2660" cy="330" r="2.8" fill="#C2410C"/><path d="M2782,330 L2773,325.5 L2773,334.5 Z" fill="#C2410C"/>
+<text x="2810.0" y="334.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">점선 ▶ = ctx 주입 객체로 호출(import 없음) · HTTP 배지 = 네트워크 요청</text>
+<rect x="2660" y="356" width="34" height="20" rx="4" fill="#CCFBF1" stroke="#0F766E"/><text x="2706.0" y="370.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">분석\장비연동\</text><rect x="2860" y="356" width="34" height="20" rx="4" fill="#FFEDD5" stroke="#C2410C"/><text x="2906.0" y="370.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">앱_LPM자동화\  (머리칸 색 = 폴더)</text>
+</g>
+<g id="tree">
+<rect x="63" y="476" width="4120" height="603" rx="14" fill="#0F172A" fill-opacity="0.05"/>
+<rect x="60" y="472" width="4120" height="603" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="84.0" y="508.0" font-family="'Noto Sans KR', sans-serif" font-size="19" font-weight="700" fill="#0F172A">상속 계층</text>
+<text x="174.5" y="508.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#475569">프로젝트에서 부모가 있는 class 전부(ast) · 점선 칩 = 외부 · 내장 부모 · 보라 글자 = 부모 메서드를 덮어쓴 것(아래 카드의 ▲ 표시와 같음)</text>
+<rect x="93" y="660" width="330" height="79" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="90" y="656" width="330" height="79" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M98,656 H412 Q420,656 420,664 V700 H90 V664 Q90,656 98,656 Z" fill="#CCFBF1"/>
+<path d="M98,656 Q90,656 90,664 V727 Q90,735 98,735 Z" fill="#0F766E"/>
+<rect x="90" y="656" width="330" height="79" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="106.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">LpmEquipment</text>
+<text x="106.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#01 lpm_equipment.py</text>
+<text x="106.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">더한 메서드 14개</text>
+<rect x="465" y="660" width="330" height="79" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="462" y="656" width="330" height="79" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M470,656 H784 Q792,656 792,664 V700 H462 V664 Q462,656 470,656 Z" fill="#CCFBF1"/>
+<path d="M470,656 Q462,656 462,664 V727 Q462,735 470,735 Z" fill="#0F766E"/>
+<rect x="462" y="656" width="330" height="79" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="478.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">S5F1W</text>
+<text x="478.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#01 lpm_equipment.py</text>
+<text x="478.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(secsgem) 클래스 속성: _is_reply_required = True</text>
+<rect x="837" y="660" width="330" height="79" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="834" y="656" width="330" height="79" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M842,656 H1156 Q1164,656 1164,664 V700 H834 V664 Q834,656 842,656 Z" fill="#CCFBF1"/>
+<path d="M842,656 Q834,656 834,664 V727 Q834,735 842,735 Z" fill="#0F766E"/>
+<rect x="834" y="656" width="330" height="79" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="850.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">TolerantHsmsProtocol</text>
+<text x="850.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#03 lpm_hsms.py</text>
+<text x="850.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(secsgem): _on_connection_message_received</text>
+<rect x="1209" y="660" width="330" height="79" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1206" y="656" width="330" height="79" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1214,656 H1528 Q1536,656 1536,664 V700 H1206 V664 Q1206,656 1214,656 Z" fill="#CCFBF1"/>
+<path d="M1214,656 Q1206,656 1206,664 V727 Q1206,735 1214,735 Z" fill="#0F766E"/>
+<rect x="1206" y="656" width="330" height="79" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="1222.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">TolerantHsmsSettings</text>
+<text x="1222.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#03 lpm_hsms.py</text>
+<text x="1222.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(secsgem): create_protocol</text>
+<rect x="1581" y="660" width="330" height="96" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1578" y="656" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1586,656 H1900 Q1908,656 1908,664 V700 H1578 V664 Q1578,656 1586,656 Z" fill="#CCFBF1"/>
+<path d="M1586,656 Q1578,656 1578,664 V744 Q1578,752 1586,752 Z" fill="#0F766E"/>
+<rect x="1578" y="656" width="330" height="96" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="1594.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">LpmHost</text>
+<text x="1594.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#06 lpm_host.py</text>
+<text x="1594.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(secsgem): _on_s05f01 · _on_s06f11</text>
+<text x="1594.0" y="735.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">더한 메서드 4개</text>
+<rect x="1953" y="660" width="330" height="96" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1950" y="656" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1958,656 H2272 Q2280,656 2280,664 V700 H1950 V664 Q1950,656 1958,656 Z" fill="#CCFBF1"/>
+<path d="M1958,656 Q1950,656 1950,664 V744 Q1950,752 1958,752 Z" fill="#0F766E"/>
+<rect x="1950" y="656" width="330" height="96" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="1966.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">FleetHostConn</text>
+<text x="1966.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#07 fleet_host.py</text>
+<text x="1966.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(secsgem): _on_s05f01 · _on_s06f11</text>
+<text x="1966.0" y="735.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">더한 메서드 6개</text>
+<rect x="2325" y="660" width="330" height="96" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2322" y="656" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M2330,656 H2644 Q2652,656 2652,664 V700 H2322 V664 Q2322,656 2330,656 Z" fill="#CCFBF1"/>
+<path d="M2330,656 Q2322,656 2322,664 V744 Q2322,752 2330,752 Z" fill="#0F766E"/>
+<rect x="2322" y="656" width="330" height="96" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="2338.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">Handler</text>
+<text x="2338.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#05 stub_api.py</text>
+<text x="2338.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(http): log_message</text>
+<text x="2338.0" y="735.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">더한 메서드 2개</text>
+<rect x="2991.0" y="660" width="330" height="96" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2988.0" y="656" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
+<path d="M2996.0,656 H3310.0 Q3318.0,656 3318.0,664 V700 H2988.0 V664 Q2988.0,656 2996.0,656 Z" fill="#FFEDD5"/>
+<path d="M2996.0,656 Q2988.0,656 2988.0,664 V744 Q2988.0,752 2996.0,752 Z" fill="#C2410C"/>
+<rect x="2988.0" y="656" width="330" height="96" rx="8" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<text x="3004.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">EquipmentAdapter</text>
+<text x="3004.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#12 adapters.py</text>
+<text x="3004.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">추상 메서드: input_spec · run</text>
+<text x="3004.0" y="735.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#475569">공통 구현: connected · status</text>
+<rect x="3549" y="660" width="330" height="79" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="3546" y="656" width="330" height="79" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
+<path d="M3554,656 H3868 Q3876,656 3876,664 V700 H3546 V664 Q3546,656 3554,656 Z" fill="#FFEDD5"/>
+<path d="M3554,656 Q3546,656 3546,664 V727 Q3546,735 3554,735 Z" fill="#C2410C"/>
+<rect x="3546" y="656" width="330" height="79" rx="8" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<text x="3562.0" y="677.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">NotConnected</text>
+<text x="3562.0" y="694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#12 adapters.py</text>
+<text x="3562.0" y="718.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">본문 없음(pass) — 이름으로 구분하는 예외</text>
+<rect x="93" y="814" width="330" height="181" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="90" y="810" width="330" height="181" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M98,810 H412 Q420,810 420,818 V854 H90 V818 Q90,810 98,810 Z" fill="#CCFBF1"/>
+<path d="M98,810 Q90,810 90,818 V983 Q90,991 98,991 Z" fill="#0F766E"/>
+<rect x="90" y="810" width="330" height="181" rx="8" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+<text x="106.0" y="831.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">FleetEquipment</text>
+<text x="106.0" y="848.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#02 fleet_equipment.py</text>
+<text x="106.0" y="872.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(secsgem): _on_s02f41</text>
+<text x="106.0" y="889.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(부모): snapshot · _build · update_alarm</text>
+<text x="106.0" y="906.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#475569">super() 로 부모 것도 부름: snapshot · _build ·</text>
+<text x="106.0" y="923.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#475569">update_alarm</text>
+<text x="106.0" y="940.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">__init__: LpmEquipment.__init__ 건너뛰고</text>
+<text x="106.0" y="957.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">GemEquipmentHandler.__init__ 직접 호출</text>
+<text x="106.0" y="974.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">더한 메서드 9개</text>
+<rect x="2805" y="814" width="330" height="96" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2802" y="810" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
+<path d="M2810,810 H3124 Q3132,810 3132,818 V854 H2802 V818 Q2802,810 2810,810 Z" fill="#FFEDD5"/>
+<path d="M2810,810 Q2802,810 2802,818 V898 Q2802,906 2810,906 Z" fill="#C2410C"/>
+<rect x="2802" y="810" width="330" height="96" rx="8" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<text x="2818.0" y="831.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">PendingAdapter</text>
+<text x="2818.0" y="848.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#12 adapters.py</text>
+<text x="2818.0" y="872.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(부모): connected · status</text>
+<text x="2818.0" y="889.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">추상 구현: input_spec · run</text>
+<rect x="3177" y="814" width="330" height="96" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="3174" y="810" width="330" height="96" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
+<path d="M3182,810 H3496 Q3504,810 3504,818 V854 H3174 V818 Q3174,810 3182,810 Z" fill="#FFEDD5"/>
+<path d="M3182,810 Q3174,810 3174,818 V898 Q3174,906 3182,906 Z" fill="#C2410C"/>
+<rect x="3174" y="810" width="330" height="96" rx="8" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<text x="3190.0" y="831.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#7C3AED">LPMAdapter</text>
+<text x="3190.0" y="848.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">#12 adapters.py</text>
+<text x="3190.0" y="872.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">추상 구현: input_spec · run</text>
+<text x="3190.0" y="889.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED">재정의(부모) 클래스 속성: key · name</text>
+<rect x="133.4" y="570" width="243.1" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="143.4" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.gem</text>
+<text x="224.1" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">GemEquipmentHandler</text>
+<rect x="512.7" y="570" width="228.7" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="522.7" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.secs.functions</text>
+<text x="656.3" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">SecsS05F01</text>
+<rect x="901.4" y="570" width="195.2" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="911.4" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.hsms</text>
+<text x="996.6" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">HsmsProtocol</text>
+<rect x="1273.4" y="570" width="195.2" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1283.4" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.hsms</text>
+<text x="1368.6" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">HsmsSettings</text>
+<rect x="1826.2" y="570" width="205.6" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1836.2" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.gem</text>
+<text x="1916.8" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">GemHostHandler</text>
+<rect x="2360.6" y="570" width="252.7" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="2370.6" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">http.server</text>
+<text x="2438.4" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">BaseHTTPRequestHandler</text>
+<rect x="3118.2" y="570" width="69.6" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="3128.2" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">abc</text>
+<text x="3155.3" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">ABC</text>
+<rect x="3642.0" y="570" width="138.1" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="3652.0" y="588.5" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">내장</text>
+<text x="3680.0" y="588.8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">RuntimeError</text>
+<text x="90.0" y="536.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#0F766E">분석\장비연동\  —  secsgem · http.server 를 상속</text>
+<text x="90.0" y="1025.0" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="400" fill="#475569">상속 없는 클래스: Dispatcher (#07) · EventStore (#06) · Recorder (#07) · Relay (#08) · SeqCounter (#01) · Spool (#01)</text>
+<text x="2802.0" y="536.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#C2410C">앱_LPM자동화\  —  abc.ABC · 내장 예외를 상속</text>
+<text x="2802.0" y="1025.0" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="400" fill="#475569">상속 없는 클래스: Studio (#10) · Surrogate (#14)</text>
+<line x1="2727" y1="522" x2="2727" y2="1049" stroke="#E2E8F0" stroke-width="1.2"/>
+<path d="M255.0,598 L248.5,610 L261.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M255.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M627.0,598 L620.5,610 L633.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M627.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M999.0,598 L992.5,610 L1005.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M999.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M1371.0,598 L1364.5,610 L1377.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M1371.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M1929.0,598 L1922.5,610 L1935.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M1929.0,610 V626 M1743.0,626 H2115.0" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M1743.0,626 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M2115.0,626 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M2487.0,598 L2480.5,610 L2493.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M2487.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3153.0,598 L3146.5,610 L3159.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3153.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3711.0,598 L3704.5,610 L3717.5,610 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3711.0,610 V656" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M255.0,735 L248.5,747 L261.5,747 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M255.0,747 V810" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3153.0,752 L3146.5,764 L3159.5,764 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3153.0,764 V780 M2967.0,780 H3339.0" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M2967.0,780 V810" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M3339.0,780 V810" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+</g>
+<g id="stages">
+<text x="60.0" y="1149.0" font-family="'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#14532D">분석\장비연동\  —  SECS/GEM 가상 장비 · 호스트 (secsgem 0.3.0 상속)  ·  단독 시험(run_tests)과 다중 LPM 시뮬레이션(fleet_run)</text>
+<line x1="60" y1="1161" x2="4180" y2="1161" stroke="#14532D" stroke-width="1.2" stroke-opacity="0.35"/>
+<text x="60.0" y="3063.0" font-family="'Noto Sans KR', sans-serif" font-size="17" font-weight="700" fill="#14532D">앱_LPM자동화\  —  LPM AI Studio(실행파일) · 장비 어댑터(EquipmentAdapter 상속)</text>
+<line x1="60" y1="3075" x2="4180" y2="3075" stroke="#14532D" stroke-width="1.2" stroke-opacity="0.35"/>
+</g>
+<g id="notes">
+<rect x="3560" y="2314" width="620" height="219" rx="10" fill="#FFFFFF" stroke="#14532D" stroke-width="1.6"/>
+<path d="M3568,2314 Q3560,2314 3560,2322 V2525 Q3560,2533 3568,2533 Z" fill="#14532D"/>
+<text x="3584.0" y="2346.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#14532D">HSMS 연결 (import 아님 · 메시지)</text>
+<circle cx="3590" cy="2367.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="2372.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">lpm_host.LpmHost(Active) ⇄ lpm_equipment.LpmEquipment(Passive): 호스트 S1F13 ·</text>
+<text x="3602.0" y="2391.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">S2F33/35/37 · S1F17 → 장비 S5F1 알람 · S6F11 이벤트 → 호스트 S5F2 · S6F12 응답(응답 전에는</text>
+<text x="3602.0" y="2410.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">장비 스풀에서 빼지 않음)</text>
+<circle cx="3590" cy="2430.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="2435.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">fleet_host.FleetHostConn × 3 ⇄ fleet_run.Relay × 3 ⇄ fleet_equipment.FleetEquipment ×</text>
+<text x="3602.0" y="2454.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">3: 호스트 S2F41 START · STOP → 장비 S2F42 HCACK, 작업 완료 · 고장은 S6F11 · S5F1</text>
+<circle cx="3590" cy="2474.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="2479.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">Relay.cut() · restore() = 케이블을 뽑은 것처럼 연결을 끊고 다시 엶(통신 끊김 고장 재현)</text>
+<circle cx="3590" cy="2499.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="2504.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">주소 · 포트 값은 설정 모듈에만 있음 — 이 그림에 옮기지 않음</text>
+<rect x="3560" y="2563" width="620" height="162" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+<path d="M3568,2563 Q3560,2563 3560,2571 V2717 Q3560,2725 3568,2725 Z" fill="#475569"/>
+<text x="3584.0" y="2595.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#334155">공통 모듈 (카드 밖 · 선 생략)</text>
+<circle cx="3590" cy="2616.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2621.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">lpm_config.py (C) ← #01 · #02 · #04 · #06 · #07 · #08 · #09</text>
+<circle cx="3590" cy="2641.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2646.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">fleet_config.py (F) ← #02 · #07 · #08</text>
+<circle cx="3590" cy="2666.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2671.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">lpm_logging.py (setup) ← #01 · #02 · #06 · #07</text>
+<circle cx="3590" cy="2691.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2696.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">설정 상수(경로 · ID · 시간) · 로그 설정 — 거의 모든 카드가 써서 칩 · 선 대신 여기에만 적음</text>
+<rect x="3560" y="2755" width="620" height="194" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+<path d="M3568,2755 Q3560,2755 3560,2763 V2941 Q3560,2949 3568,2949 Z" fill="#475569"/>
+<text x="3584.0" y="2787.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#334155">확인 못 한 것 · 추정</text>
+<circle cx="3590" cy="2808.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2813.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">▲ 재정의(secsgem) 는 .venv 의 secsgem 0.3.0 부모 클래스 dir() 과 이름만 대조한 것 — 동작 차이는</text>
+<text x="3602.0" y="2832.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">확인 안 함</text>
+<circle cx="3590" cy="2852.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2857.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">self.disp · self.rec · self.store · self.spool 이 어떤 클래스인지는 생성자 대입과 main() 의 생성</text>
+<text x="3602.0" y="2876.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">코드로 판단(정적 분석)</text>
+<circle cx="3590" cy="2896.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="2901.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">상속 · 호출 구조와 연결 없는 파일(카드 생략): fleet_figs.py · fleet_metrics.py · fleet_report.py ·</text>
+<text x="3602.0" y="2920.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">make_figs.py · raw_hsms_client.py</text>
+<rect x="3560" y="3169" width="620" height="263" rx="10" fill="#FFFFFF" stroke="#14532D" stroke-width="1.6"/>
+<path d="M3568,3169 Q3560,3169 3560,3177 V3424 Q3560,3432 3568,3432 Z" fill="#14532D"/>
+<text x="3584.0" y="3201.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#14532D">어댑터 구조 읽는 법</text>
+<circle cx="3590" cy="3222.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="3227.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">새 장비를 붙이는 법(adapters.py 머리말): EquipmentAdapter 상속 → input_spec() · run() 구현 →</text>
+<text x="3602.0" y="3246.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">ADAPTERS 의 같은 키(PendingAdapter 자리)를 새 클래스로 바꿈 → 실행파일 다시 빌드</text>
+<circle cx="3590" cy="3266.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="3271.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">CMP · PVD = PendingAdapter 자리만 — connected False, run() 하면 NotConnected</text>
+<circle cx="3590" cy="3291.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="3296.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">Studio 는 adapters 를 import 하지 않음 — lpm_studio.gui() 가 ADAPTERS · NotConnected ·</text>
+<text x="3602.0" y="3315.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">do_run · do_verify 를 ctx dict 로 넘김</text>
+<circle cx="3590" cy="3335.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="3340.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">NotConnected: PendingAdapter.run 에서 발생 → lpm_studio.do_run 이 '거부'로 기록 후 다시 던짐</text>
+<text x="3602.0" y="3359.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">→ cli 와 Studio._poll 이 '실행 안 함'으로 표시</text>
+<circle cx="3590" cy="3379.5" r="2.6" fill="#14532D"/>
+<text x="3602.0" y="3384.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">lpm_core.Surrogate 는 어댑터를 모름 — LPMAdapter.run → (함수 안 import) lpm_run.run_lpm</text>
+<text x="3602.0" y="3403.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">→ surrogate() → L.Surrogate()</text>
+<rect x="3560" y="3462" width="620" height="112" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+<path d="M3568,3462 Q3560,3462 3560,3470 V3566 Q3560,3574 3568,3574 Z" fill="#475569"/>
+<text x="3584.0" y="3494.0" font-family="'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#334155">그림 밖</text>
+<circle cx="3590" cy="3515.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="3520.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">클래스 · 어댑터 연결이 없는 파일: build_exe.py · freeze_model.py</text>
+<circle cx="3590" cy="3540.5" r="2.6" fill="#475569"/>
+<text x="3602.0" y="3545.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">_백업_1216ui · build · dist 폴더는 읽지 않음</text>
+</g>
+<g id="cards">
+<g id="card-01-lpm_equipment">
+<rect x="63" y="1259" width="620" height="709" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="60" y="1255" width="620" height="709" rx="8" fill="#FFFFFF"/>
+<path d="M68,1255 H672 Q680,1255 680,1263 V1313 H60 V1263 Q60,1255 68,1255 Z" fill="#CCFBF1"/>
+<line x1="60" y1="1313" x2="680" y2="1313" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M68,1255 Q60,1255 60,1263 V1956 Q60,1964 68,1964 Z" fill="#0F766E"/>
+<rect x="77" y="1265" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="84.0" y="1280.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#01</text>
+<text x="121.6" y="1281.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">lpm_equipment.py</text>
+<rect x="635.9" y="1266" width="34.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="642.9" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">장비</text>
+<rect x="599.7" y="1266" width="31.3" height="20" rx="10" fill="#0F766E"/>
+<text x="606.7" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←1</text>
+<text x="81.0" y="1303.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  HSMS Passive  ·  가상 LPM 1대 (GEM 장비)</text>
+<text x="80.0" y="1331.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">secsgem 의 GemEquipmentHandler 를 상속한 가상 LPM. 보낼 S5F1 알람 · S6F11 이벤트를</text>
+<text x="80.0" y="1349.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">Spool(파일로 남는 순서 큐)에 먼저 넣고, 통신 · 온라인일 때 앞에서부터 보냄. a_y 는 시나리오 입력, 예측은</text>
+<text x="80.0" y="1367.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">predict_client 로 받음</text>
+<line x1="80" y1="1380" x2="666" y2="1380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="106.0" y="1398.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="151.0" y="1398.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">S5F1W</text>
+<path d="M194.5,1394 H208.5" stroke="#7C3AED" stroke-width="1.6"/><path d="M218.5,1394 L208.5,1388.5 L208.5,1399.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="222.5" y="1384" width="220.7" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="230.5" y="1398.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.secs.functions</text>
+<text x="364.2" y="1398.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">SecsS05F01</text>
+<text x="455.2" y="1398.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">S5F1 에 W 비트(응답 요구)</text>
+<text x="106.0" y="1417.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="151.0" y="1417.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Spool</text>
+<text x="200.5" y="1417.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">순서 보장 송신 큐</text>
+<text x="122.0" y="1436.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="188.0" y="1436.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(path)</text>
+<text x="122.0" y="1455.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_save</text>
+<text x="165.5" y="1455.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="122.0" y="1474.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">push</text>
+<text x="158.0" y="1474.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(item)</text>
+<text x="213.0" y="1474.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ len(self.items)</text>
+<text x="122.0" y="1493.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">head</text>
+<text x="158.0" y="1493.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="122.0" y="1512.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">pop_head</text>
+<text x="188.0" y="1512.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(seq)</text>
+<text x="235.5" y="1512.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ len(self.items)</text>
+<text x="122.0" y="1531.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__len__</text>
+<text x="180.5" y="1531.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="205.5" y="1531.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ len(self.items)</text>
+<text x="106.0" y="1550.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="151.0" y="1550.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">SeqCounter</text>
+<text x="238.0" y="1550.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">재시작해도 이어지는 seq</text>
+<text x="122.0" y="1569.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="188.0" y="1569.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(path)</text>
+<text x="122.0" y="1588.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">next</text>
+<text x="158.0" y="1588.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="183.0" y="1588.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ self.value</text>
+<text x="106.0" y="1607.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="151.0" y="1607.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">LpmEquipment</text>
+<path d="M247.0,1603 H261.0" stroke="#7C3AED" stroke-width="1.6"/><path d="M271.0,1603 L261.0,1597.5 L261.0,1608.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="275.0" y="1593" width="229.7" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="283.0" y="1607.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.gem</text>
+<text x="363.6" y="1607.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">GemEquipmentHandler</text>
+<text x="122.0" y="1626.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="188.0" y="1626.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(settings, tag, log)</text>
+<text x="348.0" y="1626.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">super()</text>
+<text x="122.0" y="1645.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">snapshot</text>
+<text x="188.0" y="1645.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(seq, event_time)</text>
+<text x="122.0" y="1664.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">emit_event</text>
+<text x="203.0" y="1664.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(ceid)</text>
+<text x="260.0" y="1664.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ seq.next</text>
+<text x="122.0" y="1683.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">emit_alarm</text>
+<text x="203.0" y="1683.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(alid, set_)</text>
+<text x="305.0" y="1683.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ seq.next</text>
+<text x="122.0" y="1702.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_build</text>
+<text x="173.0" y="1702.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(it)</text>
+<text x="122.0" y="1721.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_send_head</text>
+<text x="203.0" y="1721.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="230.0" y="1721.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ spool.head · spool.pop_head</text>
+<text x="122.0" y="1740.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">update_alarm</text>
+<text x="218.0" y="1740.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(alid, cond, why)</text>
+<text x="122.0" y="1759.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">process_sample</text>
+<text x="233.0" y="1759.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(tb, tf, ay)</text>
+<text x="122.0" y="1778.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run_scenario</text>
+<text x="218.0" y="1778.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(path)</text>
+<text x="122.0" y="1797.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 메서드 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">6</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: ready · set_sv · _outbox · _enqueue · _transmit · _sender_loop</tspan></text>
+<text x="106.0" y="1816.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="142.0" y="1816.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="106.0" y="1835.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 함수 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">1</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: _fmt</tspan></text>
+<text x="106.0" y="1852.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --scenarios · --tag · --port · --t3 · --wait-online · --drain-timeout · --gap ·</tspan></text>
+<text x="106.0" y="1869.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">--linger</text>
+<rect x="80" y="1892" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M90,1905 H101" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M106,1905 L100,1901 L100,1909 Z" fill="#0F766E"/>
+<text x="112.0" y="1908.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#03 lpm_hsms.py</text>
+<text x="223.5" y="1908.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">TolerantHsmsSettings · attach_disconnect_hook</text>
+<rect x="80" y="1922" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M90,1935 H101" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M106,1935 L100,1931 L100,1939 Z" fill="#0F766E"/>
+<text x="112.0" y="1938.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#04 predict_client.py</text>
+<text x="264.9" y="1938.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">predict</text>
+<path d="M117.0,1622.0 L113.0,1622.0 Q109.0,1622.0 109.0,1618.0 L109.0,1548.5 Q109.0,1546.0 111.5,1546.0 L98.0,1546.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M102.0,1546.0 L95.5,1549.0 L95.5,1543.0 Z" fill="#94A3B8"/>
+<path d="M117.0,1622.0 L113.0,1622.0 Q109.0,1622.0 109.0,1618.0 L109.0,1415.5 Q109.0,1413.0 111.5,1413.0 L98.0,1413.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M102.0,1413.0 L95.5,1416.0 L95.5,1410.0 Z" fill="#94A3B8"/>
+<circle cx="117.0" cy="1622.0" r="2.2" fill="#94A3B8"/>
+<path d="M111.0,1774.0 L107.0,1774.0 Q103.0,1774.0 103.0,1770.0 L103.0,1662.5 Q103.0,1660.0 105.5,1660.0 L114.0,1660.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M118.0,1660.0 L111.5,1663.0 L111.5,1657.0 Z" fill="#94A3B8"/>
+<path d="M111.0,1774.0 L107.0,1774.0 Q103.0,1774.0 103.0,1770.0 L103.0,1757.5 Q103.0,1755.0 105.5,1755.0 L114.0,1755.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M118.0,1755.0 L111.5,1758.0 L111.5,1752.0 Z" fill="#94A3B8"/>
+<circle cx="111.0" cy="1774.0" r="2.2" fill="#94A3B8"/>
+<path d="M105.0,1470.0 L101.0,1470.0 Q97.0,1470.0 97.0,1466.0 L97.0,1453.5 Q97.0,1451.0 99.5,1451.0 L114.0,1451.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M118.0,1451.0 L111.5,1454.0 L111.5,1448.0 Z" fill="#94A3B8"/>
+<circle cx="105.0" cy="1470.0" r="2.2" fill="#94A3B8"/>
+<rect x="60" y="1255" width="620" height="709" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-02-fleet_equipment">
+<rect x="763" y="1259" width="620" height="465" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="760" y="1255" width="620" height="465" rx="8" fill="#FFFFFF"/>
+<path d="M768,1255 H1372 Q1380,1255 1380,1263 V1313 H760 V1263 Q760,1255 768,1255 Z" fill="#CCFBF1"/>
+<line x1="760" y1="1313" x2="1380" y2="1313" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M768,1255 Q760,1255 760,1263 V1712 Q760,1720 768,1720 Z" fill="#0F766E"/>
+<rect x="777" y="1265" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="784.0" y="1280.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#02</text>
+<text x="821.6" y="1281.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">fleet_equipment.py</text>
+<rect x="1335.9" y="1266" width="34.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="1342.9" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">장비</text>
+<text x="781.0" y="1303.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  HSMS Passive × 3  ·  다중 LPM 시뮬레이션용 장비 1대</text>
+<text x="780.0" y="1331.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">LpmEquipment 의 송신 경로(스풀 · S5F1 W 비트 · 알람 판정)를 물려받고 원격 명령 S2F41 START ·</text>
+<text x="780.0" y="1349.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">STOP, FOUP 처리, 고장 뒤 복구를 더함. 장비마다 스풀 · seq 파일을 따로 둠</text>
+<line x1="780" y1="1362" x2="1366" y2="1362" stroke="#E2E8F0" stroke-width="1"/>
+<text x="806.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="851.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">FleetEquipment</text>
+<text x="956.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#7C3AED">(LpmEquipment)</text>
+<text x="822.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="888.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(settings, lp, run_dir, state_dir, scen, rep, t0, log)</text>
+<text x="846.0" y="1418.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">LpmEquipment.__init__ 을 건너뛰고 GemEquipmentHandler.__init__ 을 직접 부름</text>
+<text x="822.0" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">snapshot</text>
+<text x="888.0" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(seq, event_time)</text>
+<text x="1025.5" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ d</text>
+<text x="1058.0" y="1437.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의</text>
+<text x="1111.5" y="1437.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">super()</text>
+<text x="822.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">emit_job_event</text>
+<text x="933.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(ceid, foup, job_id)</text>
+<text x="1095.0" y="1456.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ seq.next</text>
+<text x="822.0" y="1475.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_build</text>
+<text x="873.0" y="1475.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(it)</text>
+<text x="913.0" y="1475.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의</text>
+<text x="966.5" y="1475.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">super()</text>
+<text x="822.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s02f41</text>
+<text x="903.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(handler, message)</text>
+<text x="1048.0" y="1494.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="822.0" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_maybe_recover</text>
+<text x="933.0" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="822.0" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">update_alarm</text>
+<text x="918.0" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(alid, cond, why)</text>
+<text x="1055.5" y="1532.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의</text>
+<text x="1109.0" y="1532.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">super()</text>
+<text x="822.0" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run_fault</text>
+<text x="895.5" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(fault)</text>
+<text x="822.0" y="1570.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 메서드 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">6</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: sim_now · _set_state · _start_job · _run_job · _stop ·</tspan></text>
+<text x="822.0" y="1587.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">_inspection_done</text>
+<text x="806.0" y="1606.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="842.0" y="1606.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="806.0" y="1625.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --lp · --scenario · --rep · --t0 · --run-dir</tspan></text>
+<rect x="780" y="1648" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M790,1661 H801" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M806,1661 L800,1657 L800,1665 Z" fill="#0F766E"/>
+<text x="812.0" y="1664.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#01 lpm_equipment.py</text>
+<text x="958.0" y="1664.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">SeqCounter · Spool</text>
+<rect x="780" y="1678" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M790,1691 H801" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M806,1691 L800,1687 L800,1695 Z" fill="#0F766E"/>
+<text x="812.0" y="1694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#03 lpm_hsms.py</text>
+<text x="923.5" y="1694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">TolerantHsmsSettings · attach_disconnect_hook</text>
+<path d="M817.0,1452.0 L813.0,1452.0 Q809.0,1452.0 809.0,1448.0 L809.0,1435.5 Q809.0,1433.0 811.5,1433.0 L814.0,1433.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M818.0,1433.0 L811.5,1436.0 L811.5,1430.0 Z" fill="#94A3B8"/>
+<circle cx="817.0" cy="1452.0" r="2.2" fill="#94A3B8"/>
+<path d="M795.0,1602.0 L791.0,1602.0 Q787.0,1602.0 787.0,1598.0 L787.0,1378.5 Q787.0,1376.0 789.5,1376.0 L798.0,1376.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,1376.0 L795.5,1379.0 L795.5,1373.0 Z" fill="#94A3B8"/>
+<circle cx="795.0" cy="1602.0" r="2.2" fill="#94A3B8"/>
+<rect x="760" y="1255" width="620" height="465" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-03-lpm_hsms">
+<rect x="1463" y="1259" width="620" height="252" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1460" y="1255" width="620" height="252" rx="8" fill="#FFFFFF"/>
+<path d="M1468,1255 H2072 Q2080,1255 2080,1263 V1313 H1460 V1263 Q1460,1255 1468,1255 Z" fill="#CCFBF1"/>
+<line x1="1460" y1="1313" x2="2080" y2="1313" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M1468,1255 Q1460,1255 1460,1263 V1499 Q1460,1507 1468,1507 Z" fill="#0F766E"/>
+<rect x="1477" y="1265" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="1484.0" y="1280.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#03</text>
+<text x="1521.6" y="1281.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">lpm_hsms.py</text>
+<rect x="2035.9" y="1266" width="34.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="2042.9" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">공통</text>
+<rect x="1999.7" y="1266" width="31.3" height="20" rx="10" fill="#0F766E"/>
+<text x="2006.7" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←4</text>
+<text x="1481.0" y="1303.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  secsgem HSMS 계층 보완  ·  정의 안 된 S/F 도 S9F5 까지 가게</text>
+<text x="1480.0" y="1331.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">secsgem 0.3.0 은 정의되지 않은 Stream/Function 을 받으면 decode 단계 예외로 메시지를 버림.</text>
+<text x="1480.0" y="1349.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">라이브러리 파일은 고치지 않고 프로토콜 클래스를 상속해 decode 실패를 로그 문자열로 바꾼 뒤 원래 경로로</text>
+<text x="1480.0" y="1367.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">넘김</text>
+<line x1="1480" y1="1380" x2="2066" y2="1380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1506.0" y="1398.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="1398.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">TolerantHsmsProtocol</text>
+<path d="M1707.0,1394 H1721.0" stroke="#7C3AED" stroke-width="1.6"/><path d="M1731.0,1394 L1721.0,1388.5 L1721.0,1399.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="1735.0" y="1384" width="186.1" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="1743.0" y="1398.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.hsms</text>
+<text x="1828.2" y="1398.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">HsmsProtocol</text>
+<text x="1522.0" y="1417.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_connection_message_received</text>
+<text x="1760.5" y="1417.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(_source, message)</text>
+<text x="1905.5" y="1417.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="1506.0" y="1436.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="1436.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">TolerantHsmsSettings</text>
+<path d="M1707.0,1432 H1721.0" stroke="#7C3AED" stroke-width="1.6"/><path d="M1731.0,1432 L1721.0,1426.5 L1721.0,1437.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="1735.0" y="1422" width="186.1" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="1743.0" y="1436.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.hsms</text>
+<text x="1828.2" y="1436.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">HsmsSettings</text>
+<text x="1522.0" y="1455.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">create_protocol</text>
+<text x="1640.5" y="1455.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1665.5" y="1455.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ TolerantHsmsProtocol(self)</text>
+<text x="1885.5" y="1455.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="1506.0" y="1474.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">attach_disconnect_hook</text>
+<text x="1677.0" y="1474.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(handler, log)</text>
+<path d="M1517.0,1451.0 L1513.0,1451.0 Q1509.0,1451.0 1509.0,1447.0 L1509.0,1396.5 Q1509.0,1394.0 1511.5,1394.0 L1498.0,1394.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M1502.0,1394.0 L1495.5,1397.0 L1495.5,1391.0 Z" fill="#94A3B8"/>
+<circle cx="1517.0" cy="1451.0" r="2.2" fill="#94A3B8"/>
+<rect x="1460" y="1255" width="620" height="252" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-04-predict_client">
+<rect x="1463" y="1557" width="620" height="237" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1460" y="1553" width="620" height="237" rx="8" fill="#FFFFFF"/>
+<path d="M1468,1553 H2072 Q2080,1553 2080,1561 V1611 H1460 V1561 Q1460,1553 1468,1553 Z" fill="#CCFBF1"/>
+<line x1="1460" y1="1611" x2="2080" y2="1611" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M1468,1553 Q1460,1553 1460,1561 V1782 Q1460,1790 1468,1790 Z" fill="#0F766E"/>
+<rect x="1477" y="1563" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="1484.0" y="1578.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#04</text>
+<text x="1521.6" y="1579.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">predict_client.py</text>
+<rect x="2035.9" y="1564" width="34.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="2042.9" y="1578.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">공통</text>
+<rect x="1999.7" y="1564" width="31.3" height="20" rx="10" fill="#0F766E"/>
+<text x="2006.7" y="1578.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←1</text>
+<text x="1481.0" y="1601.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  예측 API 어댑터  ·  장비는 predict() 하나만 부름</text>
+<text x="1480.0" y="1629.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">환경 변수의 주소 · 키로 /predict 를 부르고 응답을 정규화(status · kind). 응답 형식이 바뀌면</text>
+<text x="1480.0" y="1647.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">_normalize() 만 고침</text>
+<line x1="1480" y1="1660" x2="2066" y2="1660" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1506.0" y="1678.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_normalize</text>
+<text x="1587.0" y="1678.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(body)</text>
+<text x="1642.0" y="1678.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<text x="1506.0" y="1697.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">predict</text>
+<text x="1564.5" y="1697.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(tb_mm, tf_mm, a_y_g)</text>
+<text x="1732.0" y="1697.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<rect x="1480" y="1722" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M1490,1735 H1501" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M1506,1735 L1500,1731 L1500,1739 Z" fill="#0F766E"/>
+<text x="1512.0" y="1738.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#05 stub_api.py</text>
+<text x="1623.5" y="1738.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">HTTP POST /predict  (</tspan><tspan font-family="'Noto Sans KR', sans-serif">주소 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">= </tspan><tspan font-family="'Noto Sans KR', sans-serif">환경 변수</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">, </tspan><tspan font-family="'Noto Sans KR', sans-serif">없으면 스텁 기본값</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">)</tspan></text>
+<text x="1480.0" y="1768.0" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="400" fill="#0F766E">주소 · 키 값은 환경 변수와 설정 파일에만 있음 — 이 그림에 옮기지 않음</text>
+<path d="M1501.0,1693.0 L1497.0,1693.0 Q1493.0,1693.0 1493.0,1689.0 L1493.0,1676.5 Q1493.0,1674.0 1495.5,1674.0 L1498.0,1674.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M1502.0,1674.0 L1495.5,1677.0 L1495.5,1671.0 Z" fill="#94A3B8"/>
+<circle cx="1501.0" cy="1693.0" r="2.2" fill="#94A3B8"/>
+<rect x="1460" y="1553" width="620" height="237" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-05-stub_api">
+<rect x="1463" y="1840" width="620" height="315" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1460" y="1836" width="620" height="315" rx="8" fill="#FFFFFF"/>
+<path d="M1468,1836 H2072 Q2080,1836 2080,1844 V1894 H1460 V1844 Q1460,1836 1468,1836 Z" fill="#CCFBF1"/>
+<line x1="1460" y1="1894" x2="2080" y2="1894" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M1468,1836 Q1460,1836 1460,1844 V2143 Q1460,2151 1468,2151 Z" fill="#0F766E"/>
+<rect x="1477" y="1846" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="1484.0" y="1861.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#05</text>
+<text x="1521.6" y="1862.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">stub_api.py</text>
+<rect x="2035.9" y="1847" width="34.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="2042.9" y="1861.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">스텁</text>
+<text x="1481.0" y="1884.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  예측 API 스텁 (/predict)  ·  실제 대리모델 아님 · 개발 · 시험용</text>
+<text x="1480.0" y="1912.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">dataset_all.csv 의 안 뜬 샘플로 a_y 1차식을 맞추고 뜬 샘플 최대값에서 자름(두께는 쓰지 않음). 응답 형식 ·</text>
+<text x="1480.0" y="1930.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">판정 규칙은 실제 API 와 같게 맞춤</text>
+<line x1="1480" y1="1943" x2="2066" y2="1943" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1506.0" y="1961.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">fit_from_dataset</text>
+<text x="1632.0" y="1961.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(path)</text>
+<text x="1506.0" y="1980.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">stub_predict</text>
+<text x="1602.0" y="1980.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(tb, tf, ay)</text>
+<text x="1506.0" y="1999.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="1999.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Handler</text>
+<path d="M1609.5,1995 H1623.5" stroke="#7C3AED" stroke-width="1.6"/><path d="M1633.5,1995 L1623.5,1989.5 L1623.5,2000.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="1637.5" y="1985" width="237.5" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="1645.5" y="1999.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">http.server</text>
+<text x="1713.2" y="1999.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">BaseHTTPRequestHandler</text>
+<text x="1887.0" y="1999.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">요청 하나 = 객체 하나</text>
+<text x="1522.0" y="2018.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">do_POST</text>
+<text x="1580.5" y="2018.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1522.0" y="2037.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_send</text>
+<text x="1565.5" y="2037.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(code, body)</text>
+<text x="1522.0" y="2056.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">log_message</text>
+<text x="1610.5" y="2056.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(fmt, *args)</text>
+<text x="1710.5" y="2056.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(http)</text>
+<text x="1506.0" y="2075.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="1542.0" y="2075.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1506.0" y="2094.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --port · --require-key</tspan></text>
+<text x="1480.0" y="2129.0" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="400" fill="#0F766E">model_version 이 stub- 로 시작 → 이 값으로 낸 결과는 스텁 결과</text>
+<path d="M1517.0,2014.0 L1513.0,2014.0 Q1509.0,2014.0 1509.0,2018.0 L1509.0,2030.5 Q1509.0,2033.0 1511.5,2033.0 L1514.0,2033.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M1518.0,2033.0 L1511.5,2036.0 L1511.5,2030.0 Z" fill="#94A3B8"/>
+<path d="M1517.0,2014.0 L1513.0,2014.0 Q1509.0,2014.0 1509.0,2010.0 L1509.0,1978.5 Q1509.0,1976.0 1511.5,1976.0 L1498.0,1976.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M1502.0,1976.0 L1495.5,1979.0 L1495.5,1973.0 Z" fill="#94A3B8"/>
+<circle cx="1517.0" cy="2014.0" r="2.2" fill="#94A3B8"/>
+<rect x="1460" y="1836" width="620" height="315" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-06-lpm_host">
+<rect x="2163" y="1259" width="620" height="475" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2160" y="1255" width="620" height="475" rx="8" fill="#FFFFFF"/>
+<path d="M2168,1255 H2772 Q2780,1255 2780,1263 V1313 H2160 V1263 Q2160,1255 2168,1255 Z" fill="#CCFBF1"/>
+<line x1="2160" y1="1313" x2="2780" y2="1313" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M2168,1255 Q2160,1255 2160,1263 V1722 Q2160,1730 2168,1730 Z" fill="#0F766E"/>
+<rect x="2177" y="1265" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="2184.0" y="1280.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#06</text>
+<text x="2221.6" y="1281.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">lpm_host.py</text>
+<rect x="2725.9" y="1266" width="44.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="2732.9" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">호스트</text>
+<rect x="2689.6" y="1266" width="31.3" height="20" rx="10" fill="#0F766E"/>
+<text x="2696.6" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←1</text>
+<text x="2181.0" y="1303.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  HSMS Active  ·  호스트 시뮬레이터 (단독 시험)</text>
+<text x="2180.0" y="1331.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">연결되면 S1F13 → S2F33/35/37 보고서 정의 · 연결 · 활성화 → S1F17 온라인. 받은 S5F1 · S6F11 을</text>
+<text x="2180.0" y="1349.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">EventStore 로 JSONL 에 한 줄씩 기록(seq 로 중복 거름)</text>
+<line x1="2180" y1="1362" x2="2766" y2="1362" stroke="#E2E8F0" stroke-width="1"/>
+<text x="2206.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_num</text>
+<text x="2242.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(x)</text>
+<text x="2206.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">parse_altx</text>
+<text x="2287.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(altx)</text>
+<text x="2342.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<text x="2206.0" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="2251.0" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">EventStore</text>
+<text x="2338.0" y="1418.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">JSONL 기록 + 중복 거름</text>
+<text x="2222.0" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="2288.0" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(path, log)</text>
+<text x="2222.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">write</text>
+<text x="2265.5" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(rec)</text>
+<text x="2313.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ bool</text>
+<text x="2206.0" y="1475.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="2251.0" y="1475.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">LpmHost</text>
+<path d="M2309.5,1471 H2323.5" stroke="#7C3AED" stroke-width="1.6"/><path d="M2333.5,1471 L2323.5,1465.5 L2323.5,1476.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="2337.5" y="1461" width="195.2" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="2345.5" y="1475.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.gem</text>
+<text x="2426.1" y="1475.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">GemHostHandler</text>
+<text x="2222.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="2288.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(settings, log, store, delay_nth=0, delay_s=0.0, poll_s=0.0,</text>
+<text x="2246.0" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">poll_store=None)</text>
+<text x="2376.0" y="1513.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">super()</text>
+<text x="2222.0" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_comm</text>
+<text x="2288.0" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(_data)</text>
+<text x="2222.0" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_setup</text>
+<text x="2273.0" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2222.0" y="1570.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_maybe_delay</text>
+<text x="2318.0" y="1570.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(kind)</text>
+<text x="2222.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s05f01</text>
+<text x="2303.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(handler, message)</text>
+<text x="2448.0" y="1589.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="2557.6" y="1589.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ store.write</text>
+<text x="2222.0" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s06f11</text>
+<text x="2303.0" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(handler, message)</text>
+<text x="2448.0" y="1608.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="2557.6" y="1608.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ store.write</text>
+<text x="2222.0" y="1627.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">poll_loop</text>
+<text x="2295.5" y="1627.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2322.5" y="1627.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ poll_store.write</text>
+<text x="2206.0" y="1646.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="2242.0" y="1646.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2206.0" y="1665.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --tag · --port · --run-s · --delay-ack-nth · --delay-s · --poll · --log-mode</tspan></text>
+<rect x="2180" y="1688" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M2190,1701 H2201" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M2206,1701 L2200,1697 L2200,1705 Z" fill="#0F766E"/>
+<text x="2212.0" y="1704.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#03 lpm_hsms.py</text>
+<text x="2323.5" y="1704.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">TolerantHsmsSettings · attach_disconnect_hook</text>
+<path d="M2217.0,1585.0 L2213.0,1585.0 Q2209.0,1585.0 2209.0,1581.0 L2209.0,1568.5 Q2209.0,1566.0 2211.5,1566.0 L2214.0,1566.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2218.0,1566.0 L2211.5,1569.0 L2211.5,1563.0 Z" fill="#94A3B8"/>
+<path d="M2217.0,1585.0 L2213.0,1585.0 Q2209.0,1585.0 2209.0,1581.0 L2209.0,1397.5 Q2209.0,1395.0 2211.5,1395.0 L2198.0,1395.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,1395.0 L2195.5,1398.0 L2195.5,1392.0 Z" fill="#94A3B8"/>
+<circle cx="2217.0" cy="1585.0" r="2.2" fill="#94A3B8"/>
+<path d="M2211.0,1604.0 L2207.0,1604.0 Q2203.0,1604.0 2203.0,1600.0 L2203.0,1568.5 Q2203.0,1566.0 2205.5,1566.0 L2214.0,1566.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2218.0,1566.0 L2211.5,1569.0 L2211.5,1563.0 Z" fill="#94A3B8"/>
+<path d="M2211.0,1604.0 L2207.0,1604.0 Q2203.0,1604.0 2203.0,1600.0 L2203.0,1378.5 Q2203.0,1376.0 2205.5,1376.0 L2198.0,1376.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,1376.0 L2195.5,1379.0 L2195.5,1373.0 Z" fill="#94A3B8"/>
+<circle cx="2211.0" cy="1604.0" r="2.2" fill="#94A3B8"/>
+<path d="M2189.0,1642.0 L2185.0,1642.0 Q2181.0,1642.0 2181.0,1638.0 L2181.0,1416.5 Q2181.0,1414.0 2183.5,1414.0 L2198.0,1414.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,1414.0 L2195.5,1417.0 L2195.5,1411.0 Z" fill="#94A3B8"/>
+<path d="M2189.0,1642.0 L2185.0,1642.0 Q2181.0,1642.0 2181.0,1638.0 L2181.0,1473.5 Q2181.0,1471.0 2183.5,1471.0 L2198.0,1471.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,1471.0 L2195.5,1474.0 L2195.5,1468.0 Z" fill="#94A3B8"/>
+<circle cx="2189.0" cy="1642.0" r="2.2" fill="#94A3B8"/>
+<rect x="2160" y="1255" width="620" height="475" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-07-fleet_host">
+<rect x="2863" y="1259" width="620" height="769" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2860" y="1255" width="620" height="769" rx="8" fill="#FFFFFF"/>
+<path d="M2868,1255 H3472 Q3480,1255 3480,1263 V1313 H2860 V1263 Q2860,1255 2868,1255 Z" fill="#CCFBF1"/>
+<line x1="2860" y1="1313" x2="3480" y2="1313" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M2868,1255 Q2860,1255 2860,1263 V2016 Q2860,2024 2868,2024 Z" fill="#0F766E"/>
+<rect x="2877" y="1265" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="2884.0" y="1280.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#07</text>
+<text x="2921.6" y="1281.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">fleet_host.py</text>
+<rect x="3425.9" y="1266" width="44.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="3432.9" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">호스트</text>
+<text x="2881.0" y="1303.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  HSMS Active × 3  ·  다중 LPM 호스트 + 디스패처</text>
+<text x="2880.0" y="1331.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">LP1~LP3 에 연결 하나씩(FleetHostConn). 받은 알람 · 이벤트 · 연결 변화를 Dispatcher 가 판단해 S2F41</text>
+<text x="2880.0" y="1349.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">START · STOP 을 보내고, 주고받은 메시지는 Recorder 가 기록</text>
+<line x1="2880" y1="1362" x2="3466" y2="1362" stroke="#E2E8F0" stroke-width="1"/>
+<text x="2906.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="2951.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Recorder</text>
+<text x="3023.0" y="1380.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">호스트 기록</text>
+<text x="2922.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="2988.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(run_dir, sid_host, scen_id, rep, t0, log)</text>
+<text x="2922.0" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">event</text>
+<text x="2965.5" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(kind, **kw)</text>
+<text x="3065.5" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<text x="2922.0" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">host_secs</text>
+<text x="2995.5" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(stream, function, name)</text>
+<text x="2922.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">eq_secs</text>
+<text x="2980.5" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(rec)</text>
+<text x="3028.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ bool</text>
+<text x="2922.0" y="1475.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 메서드 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">2</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: _next · _w</tspan></text>
+<text x="2906.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="2951.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Dispatcher</text>
+<text x="3038.0" y="1494.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">배정 · DOWN · 복구 판단</text>
+<text x="2922.0" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="2988.0" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(scen, rec, t0, log)</text>
+<text x="2922.0" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">start</text>
+<text x="2965.5" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2992.5" y="1532.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.event</text>
+<text x="2922.0" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">tick</text>
+<text x="2958.0" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2985.0" y="1551.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ conns[lp].command</text>
+<text x="2922.0" y="1570.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">on_cmd_result</text>
+<text x="3025.5" y="1570.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(lp, rcmd, ctx, hcack, err)</text>
+<text x="3240.0" y="1570.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.event</text>
+<text x="2922.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">on_alarm</text>
+<text x="2988.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(lp, alid, is_set, name)</text>
+<text x="3180.0" y="1589.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.event</text>
+<text x="2922.0" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">on_link</text>
+<text x="2980.5" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(lp, up)</text>
+<text x="3052.5" y="1608.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.event · conns[lp].command</text>
+<text x="2922.0" y="1627.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">on_event</text>
+<text x="2988.0" y="1627.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(lp, ceid, foup, job)</text>
+<text x="3157.5" y="1627.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.event</text>
+<text x="2922.0" y="1646.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 메서드 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">7</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: _avail · _free_at · _insert · _assign · _state · _go_down ·</tspan></text>
+<text x="2922.0" y="1663.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">_rebalance</text>
+<text x="2906.0" y="1682.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="2951.0" y="1682.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">FleetHostConn</text>
+<path d="M3054.5,1678 H3068.5" stroke="#7C3AED" stroke-width="1.6"/><path d="M3078.5,1678 L3068.5,1672.5 L3068.5,1683.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="3082.5" y="1668" width="195.2" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="3090.5" y="1682.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">secsgem.gem</text>
+<text x="3171.1" y="1682.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">GemHostHandler</text>
+<text x="3289.7" y="1682.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">연결 1개 = 장비 1대</text>
+<text x="2922.0" y="1701.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="2988.0" y="1701.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(settings, lp, disp, rec, log)</text>
+<text x="3223.0" y="1701.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">super()</text>
+<text x="2922.0" y="1720.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_comm</text>
+<text x="2988.0" y="1720.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(_data)</text>
+<text x="2922.0" y="1739.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_setup</text>
+<text x="2973.0" y="1739.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3000.0" y="1739.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ disp.on_link</text>
+<text x="2922.0" y="1758.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_disc</text>
+<text x="2988.0" y="1758.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(_data)</text>
+<text x="3052.5" y="1758.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ disp.on_link</text>
+<text x="2922.0" y="1777.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">linked</text>
+<text x="2973.0" y="1777.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2922.0" y="1796.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">command</text>
+<text x="2980.5" y="1796.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(rcmd, params, ctx)</text>
+<text x="2922.0" y="1815.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_cmd_loop</text>
+<text x="2995.5" y="1815.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3022.5" y="1815.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.host_secs · rec.event · disp.on_cmd_result</text>
+<text x="2922.0" y="1834.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s05f01</text>
+<text x="3003.0" y="1834.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(handler, message)</text>
+<text x="3148.0" y="1834.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="2946.0" y="1853.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.eq_secs · rec.event · disp.on_alarm</text>
+<text x="2922.0" y="1872.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_on_s06f11</text>
+<text x="3003.0" y="1872.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(handler, message)</text>
+<text x="3148.0" y="1872.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의(secsgem)</text>
+<text x="2946.0" y="1891.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">→ rec.eq_secs · rec.event · disp.on_event</text>
+<text x="2906.0" y="1910.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="2942.0" y="1910.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2906.0" y="1929.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --scenario · --rep · --t0 · --run-dir · --timeout</tspan></text>
+<rect x="2880" y="1952" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M2890,1965 H2901" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M2906,1965 L2900,1961 L2900,1969 Z" fill="#0F766E"/>
+<text x="2912.0" y="1968.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#03 lpm_hsms.py</text>
+<text x="3023.5" y="1968.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">TolerantHsmsSettings · attach_disconnect_hook</text>
+<rect x="2880" y="1982" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M2890,1995 H2901" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M2906,1995 L2900,1991 L2900,1999 Z" fill="#0F766E"/>
+<text x="2912.0" y="1998.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#06 lpm_host.py</text>
+<text x="3023.5" y="1998.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">FIELDS · _num · parse_altx</text>
+<path d="M2901.0,1906.0 L2897.0,1906.0 Q2893.0,1906.0 2893.0,1902.0 L2893.0,1492.5 Q2893.0,1490.0 2895.5,1490.0 L2898.0,1490.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2902.0,1490.0 L2895.5,1493.0 L2895.5,1487.0 Z" fill="#94A3B8"/>
+<path d="M2901.0,1906.0 L2897.0,1906.0 Q2893.0,1906.0 2893.0,1902.0 L2893.0,1680.5 Q2893.0,1678.0 2895.5,1678.0 L2898.0,1678.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2902.0,1678.0 L2895.5,1681.0 L2895.5,1675.0 Z" fill="#94A3B8"/>
+<path d="M2901.0,1906.0 L2897.0,1906.0 Q2893.0,1906.0 2893.0,1902.0 L2893.0,1378.5 Q2893.0,1376.0 2895.5,1376.0 L2898.0,1376.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2902.0,1376.0 L2895.5,1379.0 L2895.5,1373.0 Z" fill="#94A3B8"/>
+<circle cx="2901.0" cy="1906.0" r="2.2" fill="#94A3B8"/>
+<path d="M2911.0,1811.0 L2907.0,1811.0 Q2903.0,1811.0 2903.0,1807.0 L2903.0,1775.5 Q2903.0,1773.0 2905.5,1773.0 L2914.0,1773.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,1773.0 L2911.5,1776.0 L2911.5,1770.0 Z" fill="#94A3B8"/>
+<circle cx="2911.0" cy="1811.0" r="2.2" fill="#94A3B8"/>
+<rect x="2860" y="1255" width="620" height="769" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-08-fleet_run">
+<rect x="3563" y="1259" width="620" height="516" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="3560" y="1255" width="620" height="516" rx="8" fill="#FFFFFF"/>
+<path d="M3568,1255 H4172 Q4180,1255 4180,1263 V1313 H3560 V1263 Q3560,1255 3568,1255 Z" fill="#CCFBF1"/>
+<line x1="3560" y1="1313" x2="4180" y2="1313" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M3568,1255 Q3560,1255 3560,1263 V1763 Q3560,1771 3568,1771 Z" fill="#0F766E"/>
+<rect x="3577" y="1265" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="3584.0" y="1280.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#08</text>
+<text x="3621.6" y="1281.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">fleet_run.py</text>
+<rect x="4125.9" y="1266" width="44.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="4132.9" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">시험기</text>
+<rect x="4076.7" y="1266" width="44.1" height="20" rx="10" fill="#16A34A"/>
+<text x="4083.7" y="1280.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">자동화</text>
+<text x="3581.0" y="1303.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  다중 LPM 시뮬레이션 실행기  ·  중계 3 · 장비 3 · 호스트 1 (+ 스텁)</text>
+<text x="3580.0" y="1331.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">실행마다 중계(Relay) 3개를 세우고 가상 LPM 3개 · 호스트를 프로세스로 띄움. 통신 끊김 고장은 Relay 가</text>
+<text x="3580.0" y="1349.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">연결을 끊고 지속 시간 동안 닫음(장비 프로세스는 살아 있음). 끝나면 장비 기록과 호스트 기록을 대조</text>
+<line x1="3580" y1="1362" x2="4166" y2="1362" stroke="#E2E8F0" stroke-width="1"/>
+<text x="3606.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="3651.0" y="1380.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Relay</text>
+<text x="3700.5" y="1380.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">TCP 중계(케이블 역할)</text>
+<text x="3622.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="3688.0" y="1399.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(lp, log)</text>
+<text x="3622.0" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_listen</text>
+<text x="3680.5" y="1418.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3622.0" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">start</text>
+<text x="3665.5" y="1437.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3622.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_accept_loop</text>
+<text x="3718.0" y="1456.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3622.0" y="1475.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_pump</text>
+<text x="3665.5" y="1475.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(a, b)</text>
+<text x="3622.0" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">cut</text>
+<text x="3650.5" y="1494.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3622.0" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">restore</text>
+<text x="3680.5" y="1513.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3622.0" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">close</text>
+<text x="3665.5" y="1532.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3606.0" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">port_free</text>
+<text x="3679.5" y="1551.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(port)</text>
+<text x="3606.0" y="1570.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">popen</text>
+<text x="3649.5" y="1570.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(args, out_path, env=None)</text>
+<text x="3606.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">verify</text>
+<text x="3657.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(run_dir, lps)</text>
+<text x="3772.0" y="1589.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ out</text>
+<text x="3606.0" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run_one</text>
+<text x="3664.5" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(suite_dir, scen_name, rep, env)</text>
+<text x="3914.5" y="1608.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ res</text>
+<text x="3606.0" y="1627.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="3642.0" y="1627.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3606.0" y="1646.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --scenarios · --reps · --tag</tspan></text>
+<rect x="3580" y="1669" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M3590,1680 H3601 M3590,1684 H3601" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M3606,1682 L3600,1677 L3600,1687 Z" fill="#0F766E"/>
+<text x="3612.0" y="1685.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#02 fleet_equipment.py</text>
+<text x="3771.8" y="1685.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">subprocess × 3  (</tspan><tspan font-family="'Noto Sans KR', sans-serif">장비마다 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">--lp)</tspan></text>
+<rect x="3580" y="1699" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M3590,1710 H3601 M3590,1714 H3601" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M3606,1712 L3600,1707 L3600,1717 Z" fill="#0F766E"/>
+<text x="3612.0" y="1715.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#05 stub_api.py</text>
+<text x="3723.5" y="1715.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">subprocess  (API </tspan><tspan font-family="'Noto Sans KR', sans-serif">주소 환경 변수가 없고 응답도 없을 때만</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">)</tspan></text>
+<rect x="3580" y="1729" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M3590,1740 H3601 M3590,1744 H3601" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M3606,1742 L3600,1737 L3600,1747 Z" fill="#0F766E"/>
+<text x="3612.0" y="1745.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#07 fleet_host.py</text>
+<text x="3737.3" y="1745.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">subprocess  (--scenario · --rep · --t0)</text>
+<path d="M3601.0,1604.0 L3597.0,1604.0 Q3593.0,1604.0 3593.0,1600.0 L3593.0,1378.5 Q3593.0,1376.0 3595.5,1376.0 L3598.0,1376.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1376.0 L3595.5,1379.0 L3595.5,1373.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,1604.0 L3597.0,1604.0 Q3593.0,1604.0 3593.0,1600.0 L3593.0,1568.5 Q3593.0,1566.0 3595.5,1566.0 L3598.0,1566.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1566.0 L3595.5,1569.0 L3595.5,1563.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,1604.0 L3597.0,1604.0 Q3593.0,1604.0 3593.0,1600.0 L3593.0,1549.5 Q3593.0,1547.0 3595.5,1547.0 L3598.0,1547.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1547.0 L3595.5,1550.0 L3595.5,1544.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,1604.0 L3597.0,1604.0 Q3593.0,1604.0 3593.0,1600.0 L3593.0,1587.5 Q3593.0,1585.0 3595.5,1585.0 L3598.0,1585.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1585.0 L3595.5,1588.0 L3595.5,1582.0 Z" fill="#94A3B8"/>
+<circle cx="3601.0" cy="1604.0" r="2.2" fill="#94A3B8"/>
+<path d="M3611.0,1433.0 L3607.0,1433.0 Q3603.0,1433.0 3603.0,1429.0 L3603.0,1416.5 Q3603.0,1414.0 3605.5,1414.0 L3614.0,1414.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3618.0,1414.0 L3611.5,1417.0 L3611.5,1411.0 Z" fill="#94A3B8"/>
+<circle cx="3611.0" cy="1433.0" r="2.2" fill="#94A3B8"/>
+<path d="M3605.0,1509.0 L3601.0,1509.0 Q3597.0,1509.0 3597.0,1505.0 L3597.0,1416.5 Q3597.0,1414.0 3599.5,1414.0 L3614.0,1414.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3618.0,1414.0 L3611.5,1417.0 L3611.5,1411.0 Z" fill="#94A3B8"/>
+<circle cx="3605.0" cy="1509.0" r="2.2" fill="#94A3B8"/>
+<rect x="3560" y="1255" width="620" height="516" rx="8" fill="none" stroke="#16A34A" stroke-width="2.6"/>
+</g>
+<g id="card-09-run_tests">
+<rect x="3563" y="1821" width="620" height="451" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="3560" y="1817" width="620" height="451" rx="8" fill="#FFFFFF"/>
+<path d="M3568,1817 H4172 Q4180,1817 4180,1825 V1875 H3560 V1825 Q3560,1817 3568,1817 Z" fill="#CCFBF1"/>
+<line x1="3560" y1="1875" x2="4180" y2="1875" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M3568,1817 Q3560,1817 3560,1825 V2260 Q3560,2268 3568,2268 Z" fill="#0F766E"/>
+<rect x="3577" y="1827" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="3584.0" y="1842.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#09</text>
+<text x="3621.6" y="1843.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">run_tests.py</text>
+<rect x="4125.9" y="1828" width="44.1" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="4132.9" y="1842.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">시험기</text>
+<rect x="4076.7" y="1828" width="44.1" height="20" rx="10" fill="#16A34A"/>
+<text x="4083.7" y="1842.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">자동화</text>
+<text x="3581.0" y="1865.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">분석\장비연동\  ·  단독 장비 · 호스트 시험 A~G  ·  프로세스를 띄워 시나리오 실행</text>
+<text x="3580.0" y="1893.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">시험마다 호스트 · 장비 · 스텁 API 를 프로세스로 띄우고 로그를 대조(정상 · 끊김 · T3 재전송 · 거부 · 잘못된</text>
+<text x="3580.0" y="1911.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">메시지 · 장비 재시작 · API 중단)</text>
+<line x1="3580" y1="1924" x2="4166" y2="1924" stroke="#E2E8F0" stroke-width="1"/>
+<text x="3606.0" y="1942.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">popen</text>
+<text x="3649.5" y="1942.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(args, out_name, env=None)</text>
+<text x="3606.0" y="1961.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run</text>
+<text x="3634.5" y="1961.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(args, out_name, timeout=180, env=None)</text>
+<text x="3606.0" y="1980.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">last_json</text>
+<text x="3679.5" y="1980.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(text)</text>
+<text x="3734.5" y="1980.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ json.loads(line)</text>
+<text x="3606.0" y="1999.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">stop</text>
+<text x="3642.0" y="1999.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(p, hard=False)</text>
+<text x="3606.0" y="2018.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">port_free</text>
+<text x="3679.5" y="2018.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(port)</text>
+<text x="3606.0" y="2037.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">wait_port_free</text>
+<text x="3717.0" y="2037.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(port, t=15)</text>
+<text x="3606.0" y="2056.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">verify</text>
+<text x="3657.0" y="2056.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(tag)</text>
+<text x="3606.0" y="2075.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">grep</text>
+<text x="3642.0" y="2075.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(path, *keys)</text>
+<text x="3606.0" y="2094.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="3642.0" y="2094.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3606.0" y="2113.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: --fresh · --only</tspan></text>
+<rect x="3580" y="2136" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M3590,2147 H3601 M3590,2151 H3601" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M3606,2149 L3600,2144 L3600,2154 Z" fill="#0F766E"/>
+<text x="3612.0" y="2152.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#01 lpm_equipment.py</text>
+<text x="3758.0" y="2152.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">subprocess  (</tspan><tspan font-family="'Noto Sans KR', sans-serif">시험마다 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">--tag · --scenarios)</tspan></text>
+<rect x="3580" y="2166" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M3590,2177 H3601 M3590,2181 H3601" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M3606,2179 L3600,2174 L3600,2184 Z" fill="#0F766E"/>
+<text x="3612.0" y="2182.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#05 stub_api.py</text>
+<text x="3723.5" y="2182.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">subprocess  (API </tspan><tspan font-family="'Noto Sans KR', sans-serif">주소 환경 변수가 없고 응답도 없을 때만</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">)</tspan></text>
+<rect x="3580" y="2196" width="586" height="24" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+<path d="M3590,2207 H3601 M3590,2211 H3601" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M3606,2209 L3600,2204 L3600,2214 Z" fill="#0F766E"/>
+<text x="3612.0" y="2212.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#115E59">#06 lpm_host.py</text>
+<text x="3723.5" y="2212.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">subprocess  (</tspan><tspan font-family="'Noto Sans KR', sans-serif">시험마다 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">--tag)</tspan></text>
+<rect x="3580" y="2226" width="586" height="24" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="3590" y="2234" width="14" height="10" rx="2" fill="none" stroke="#64748B" stroke-width="1.2"/>
+<text x="3612.0" y="2242.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">raw_hsms_client.py  —  subprocess — 잘못된 HSMS 메시지를 직접 보내는 시험 클라이언트(카드 밖)</text>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,2073.5 Q3593.0,2071.0 3595.5,2071.0 L3598.0,2071.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,2071.0 L3595.5,2074.0 L3595.5,2068.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,1978.5 Q3593.0,1976.0 3595.5,1976.0 L3598.0,1976.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1976.0 L3595.5,1979.0 L3595.5,1973.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,1940.5 Q3593.0,1938.0 3595.5,1938.0 L3598.0,1938.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1938.0 L3595.5,1941.0 L3595.5,1935.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,1959.5 Q3593.0,1957.0 3595.5,1957.0 L3598.0,1957.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1957.0 L3595.5,1960.0 L3595.5,1954.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,1997.5 Q3593.0,1995.0 3595.5,1995.0 L3598.0,1995.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1995.0 L3595.5,1998.0 L3595.5,1992.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,2054.5 Q3593.0,2052.0 3595.5,2052.0 L3598.0,2052.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,2052.0 L3595.5,2055.0 L3595.5,2049.0 Z" fill="#94A3B8"/>
+<path d="M3601.0,2090.0 L3597.0,2090.0 Q3593.0,2090.0 3593.0,2086.0 L3593.0,2035.5 Q3593.0,2033.0 3595.5,2033.0 L3598.0,2033.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,2033.0 L3595.5,2036.0 L3595.5,2030.0 Z" fill="#94A3B8"/>
+<circle cx="3601.0" cy="2090.0" r="2.2" fill="#94A3B8"/>
+<path d="M3595.0,1957.0 L3591.0,1957.0 Q3587.0,1957.0 3587.0,1953.0 L3587.0,1940.5 Q3587.0,1938.0 3589.5,1938.0 L3598.0,1938.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,1938.0 L3595.5,1941.0 L3595.5,1935.0 Z" fill="#94A3B8"/>
+<circle cx="3595.0" cy="1957.0" r="2.2" fill="#94A3B8"/>
+<path d="M3589.0,2033.0 L3585.0,2033.0 Q3581.0,2033.0 3581.0,2029.0 L3581.0,2016.5 Q3581.0,2014.0 3583.5,2014.0 L3598.0,2014.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M3602.0,2014.0 L3595.5,2017.0 L3595.5,2011.0 Z" fill="#94A3B8"/>
+<circle cx="3589.0" cy="2033.0" r="2.2" fill="#94A3B8"/>
+<rect x="3560" y="1817" width="620" height="451" rx="8" fill="none" stroke="#16A34A" stroke-width="2.6"/>
+</g>
+<g id="card-10-studio_gui">
+<rect x="63" y="3173" width="620" height="551" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="60" y="3169" width="620" height="551" rx="8" fill="#FFFFFF"/>
+<path d="M68,3169 H672 Q680,3169 680,3177 V3227 H60 V3177 Q60,3169 68,3169 Z" fill="#FFEDD5"/>
+<line x1="60" y1="3227" x2="680" y2="3227" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M68,3169 Q60,3169 60,3177 V3712 Q60,3720 68,3720 Z" fill="#C2410C"/>
+<rect x="77" y="3179" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="84.0" y="3194.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#10</text>
+<text x="121.6" y="3195.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">studio_gui.py</text>
+<rect x="636.4" y="3180" width="33.6" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="643.4" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">GUI</text>
+<rect x="600.2" y="3180" width="31.3" height="20" rx="10" fill="#C2410C"/>
+<text x="607.2" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←1</text>
+<text x="81.0" y="3217.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">앱_LPM자동화\  ·  tkinter  ·  LPM AI Studio 창 (1.1)</text>
+<text x="80.0" y="3245.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">창 화면만 맡음. 계산 · 장비 목록은 lpm_studio.gui() 가 넘긴 ctx dict(ADAPTERS · NotConnected ·</text>
+<text x="80.0" y="3263.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">do_run · do_verify) 로 씀 — adapters 를 import 하지 않음</text>
+<line x1="80" y1="3276" x2="666" y2="3276" stroke="#E2E8F0" stroke-width="1"/>
+<text x="106.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">disp</text>
+<text x="142.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(s)</text>
+<text x="106.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">verdict_tag</text>
+<text x="194.5" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(v)</text>
+<text x="106.0" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="151.0" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Studio</text>
+<text x="122.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="188.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(ctx)</text>
+<text x="122.0" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_header</text>
+<text x="180.5" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="207.5" y="3370.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">장비 목록 ← ctx ADAPTERS</text>
+<text x="122.0" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_equip_changed</text>
+<text x="233.0" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(_e=None)</text>
+<text x="312.5" y="3389.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">미연결이면 LPM 으로 되돌림</text>
+<text x="122.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_worker</text>
+<text x="180.5" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(kind, fn, *a)</text>
+<text x="122.0" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_poll</text>
+<text x="165.5" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="192.5" y="3427.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">NotConnected → '실행 안 함'</text>
+<text x="122.0" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run</text>
+<text x="150.5" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="177.5" y="3446.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">스레드로 ctx do_run</text>
+<text x="122.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">verify</text>
+<text x="173.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="122.0" y="3484.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">mainloop</text>
+<text x="188.0" y="3484.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="122.0" y="3503.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 메서드 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">37</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: _setup_root · px · _wrap · _styles · _menu · _model_meta · _sidebar</tspan></text>
+<text x="122.0" y="3520.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">· apply_preset · _on_input · _validate · _refresh_allow · _main · _tree_tab ·</text>
+<text x="122.0" y="3537.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">legend · _statusbar · set_status · _bind_keys · _clear · _show_welcome · _card ·</text>
+<text x="122.0" y="3554.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">_show_summary · _thk_strip · _tgt · _draw_util · _draw_thk · _fill · _fill_judge ·</text>
+<text x="122.0" y="3571.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">_judge_detail · _copy_judge · _fill_all · _load_history · _hist_open · _set_busy ·</text>
+<text x="122.0" y="3588.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#64748B">open_dir · open_report · help · about</text>
+<text x="106.0" y="3607.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">main</text>
+<text x="142.0" y="3607.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(ctx)</text>
+<text x="189.5" y="3607.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ 0</text>
+<rect x="80" y="3632" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M90,3645 H101" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M106,3645 L100,3641 L100,3649 Z" fill="#C2410C"/>
+<text x="112.0" y="3648.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#11 lpm_studio.py</text>
+<text x="237.3" y="3648.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">ctx </tspan><tspan font-family="'Noto Sans KR', sans-serif">주입 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace"> do_run · do_verify (</tspan><tspan font-family="'Noto Sans KR', sans-serif">작업 스레드에서 호출</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">)</tspan></text>
+<rect x="80" y="3662" width="586" height="40" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M90,3675 H101" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M106,3675 L100,3671 L100,3679 Z" fill="#C2410C"/>
+<text x="112.0" y="3678.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#12 adapters.py</text>
+<text x="223.5" y="3678.0" font-size="11" font-weight="400" fill="#334155" xml:space="preserve"><tspan font-family="'JetBrains Mono', Consolas, monospace">ctx </tspan><tspan font-family="'Noto Sans KR', sans-serif">주입 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace"> ADAPTERS[key].connected · status() · input_spec() ·</tspan></text>
+<text x="112.0" y="3694.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">NotConnected</text>
+<path d="M117.0,3347.0 L113.0,3347.0 Q109.0,3347.0 109.0,3351.0 L109.0,3363.5 Q109.0,3366.0 111.5,3366.0 L114.0,3366.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M118.0,3366.0 L111.5,3369.0 L111.5,3363.0 Z" fill="#94A3B8"/>
+<circle cx="117.0" cy="3347.0" r="2.2" fill="#94A3B8"/>
+<path d="M95.0,3603.0 L91.0,3603.0 Q87.0,3603.0 87.0,3599.0 L87.0,3330.5 Q87.0,3328.0 89.5,3328.0 L98.0,3328.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M102.0,3328.0 L95.5,3331.0 L95.5,3325.0 Z" fill="#94A3B8"/>
+<circle cx="95.0" cy="3603.0" r="2.2" fill="#94A3B8"/>
+<rect x="60" y="3169" width="620" height="551" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-11-lpm_studio">
+<rect x="763" y="3173" width="620" height="447" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="760" y="3169" width="620" height="447" rx="8" fill="#FFFFFF"/>
+<path d="M768,3169 H1372 Q1380,3169 1380,3177 V3227 H760 V3177 Q760,3169 768,3169 Z" fill="#FFEDD5"/>
+<line x1="760" y1="3227" x2="1380" y2="3227" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M768,3169 Q760,3169 760,3177 V3608 Q760,3616 768,3616 Z" fill="#C2410C"/>
+<rect x="777" y="3179" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="784.0" y="3194.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#11</text>
+<text x="821.6" y="3195.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">lpm_studio.py</text>
+<rect x="1313.3" y="3180" width="56.7" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="1320.3" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">진입 명령</text>
+<text x="781.0" y="3217.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">앱_LPM자동화\  ·  CLI · GUI 진입점  ·  run · verify · list · gui</text>
+<text x="780.0" y="3245.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">명령줄(run · verify · list)과 창(gui)이 같은 do_run · do_verify 를 씀. 장비는 ADAPTERS[키].run()</text>
+<text x="780.0" y="3263.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">으로만 실행</text>
+<line x1="780" y1="3276" x2="1366" y2="3276" stroke="#E2E8F0" stroke-width="1"/>
+<text x="806.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">log_run</text>
+<text x="864.5" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(cmd, inputs, status, outdir=None, summary=&quot;&quot;, sec=None, err=None)</text>
+<text x="806.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">do_run</text>
+<text x="857.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(inp, outbase=None, equip=&quot;LPM&quot;)</text>
+<text x="1107.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ (r, outdir, sec)</text>
+<text x="830.0" y="3332.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">ADAPTERS[equip].run() · NotConnected 를 잡아 기록</text>
+<text x="806.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">do_verify</text>
+<text x="879.5" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(outbase=None)</text>
+<text x="994.5" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ (v, outdir, sec)</text>
+<text x="806.0" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">cli</text>
+<text x="834.5" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(argv)</text>
+<text x="806.0" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">gui</text>
+<text x="834.5" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="861.5" y="3389.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">ctx dict 로 studio_gui.main 호출</text>
+<text x="806.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__main__</text>
+<text x="876.0" y="3408.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">if __name__ == &quot;__main__&quot; 블록</text>
+<text x="806.0" y="3427.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 함수 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">4</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: _console_utf8 · _model_sha · new_outdir · table_text</tspan></text>
+<text x="806.0" y="3444.0" font-size="11" font-weight="400" fill="#475569" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">인자</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: run · --equip · --t · --bs · --rib · --k · --sf · --free-bs · --bdf · --ns ·</tspan></text>
+<text x="806.0" y="3461.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#475569">--out · verify · --out · list · gui</text>
+<rect x="780" y="3484" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M790,3497 H801" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M806,3497 L800,3493 L800,3501 Z" fill="#C2410C"/>
+<text x="812.0" y="3500.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#10 studio_gui.py</text>
+<text x="937.3" y="3500.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">main</text>
+<rect x="780" y="3514" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M790,3527 H801" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M806,3527 L800,3523 L800,3531 Z" fill="#C2410C"/>
+<text x="812.0" y="3530.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#12 adapters.py</text>
+<text x="923.5" y="3530.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">ADAPTERS · JUDGE_COLS · NotConnected</text>
+<rect x="780" y="3544" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M790,3557 H801" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M806,3557 L800,3553 L800,3561 Z" fill="#C2410C"/>
+<text x="812.0" y="3560.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#13 lpm_run.py</text>
+<text x="916.6" y="3560.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">verify</text>
+<rect x="780" y="3574" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M790,3587 H801" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M806,3587 L800,3583 L800,3591 Z" fill="#C2410C"/>
+<text x="812.0" y="3590.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#14 lpm_core.py</text>
+<text x="923.5" y="3590.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">APP_DIR · FROZEN · MODEL_DIR · sha16</text>
+<path d="M801.0,3366.0 L797.0,3366.0 Q793.0,3366.0 793.0,3362.0 L793.0,3311.5 Q793.0,3309.0 795.5,3309.0 L798.0,3309.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,3309.0 L795.5,3312.0 L795.5,3306.0 Z" fill="#94A3B8"/>
+<path d="M801.0,3366.0 L797.0,3366.0 Q793.0,3366.0 793.0,3362.0 L793.0,3349.5 Q793.0,3347.0 795.5,3347.0 L798.0,3347.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,3347.0 L795.5,3350.0 L795.5,3344.0 Z" fill="#94A3B8"/>
+<path d="M801.0,3366.0 L797.0,3366.0 Q793.0,3366.0 793.0,3370.0 L793.0,3382.5 Q793.0,3385.0 795.5,3385.0 L798.0,3385.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,3385.0 L795.5,3388.0 L795.5,3382.0 Z" fill="#94A3B8"/>
+<circle cx="801.0" cy="3366.0" r="2.2" fill="#94A3B8"/>
+<path d="M795.0,3404.0 L791.0,3404.0 Q787.0,3404.0 787.0,3400.0 L787.0,3368.5 Q787.0,3366.0 789.5,3366.0 L798.0,3366.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,3366.0 L795.5,3369.0 L795.5,3363.0 Z" fill="#94A3B8"/>
+<path d="M795.0,3404.0 L791.0,3404.0 Q787.0,3404.0 787.0,3400.0 L787.0,3292.5 Q787.0,3290.0 789.5,3290.0 L798.0,3290.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,3290.0 L795.5,3293.0 L795.5,3287.0 Z" fill="#94A3B8"/>
+<circle cx="795.0" cy="3404.0" r="2.2" fill="#94A3B8"/>
+<path d="M789.0,3309.0 L785.0,3309.0 Q781.0,3309.0 781.0,3305.0 L781.0,3292.5 Q781.0,3290.0 783.5,3290.0 L798.0,3290.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M802.0,3290.0 L795.5,3293.0 L795.5,3287.0 Z" fill="#94A3B8"/>
+<circle cx="789.0" cy="3309.0" r="2.2" fill="#94A3B8"/>
+<rect x="760" y="3169" width="620" height="447" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-12-adapters">
+<rect x="1463" y="3173" width="620" height="458" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="1460" y="3169" width="620" height="458" rx="8" fill="#FFFFFF"/>
+<path d="M1468,3169 H2072 Q2080,3169 2080,3177 V3227 H1460 V3177 Q1460,3169 1468,3169 Z" fill="#FFEDD5"/>
+<line x1="1460" y1="3227" x2="2080" y2="3227" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M1468,3169 Q1460,3169 1460,3177 V3619 Q1460,3627 1468,3627 Z" fill="#C2410C"/>
+<rect x="1477" y="3179" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="1484.0" y="3194.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#12</text>
+<text x="1521.6" y="3195.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">adapters.py</text>
+<rect x="2005.8" y="3180" width="64.2" height="20" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+<text x="2012.8" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#334155">인터페이스</text>
+<rect x="1969.5" y="3180" width="31.3" height="20" rx="10" fill="#C2410C"/>
+<text x="1976.5" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←2</text>
+<text x="1481.0" y="3217.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">앱_LPM자동화\  ·  장비 입력 어댑터  ·  LPM 은 연결, CMP · PVD 는 자리만</text>
+<text x="1480.0" y="3245.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">모든 장비를 같은 모양(input_spec · run → 판정표)으로 실행하게 하는 추상 클래스. ADAPTERS = {LPM:</text>
+<text x="1480.0" y="3263.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">LPMAdapter(), CMP · PVD: PendingAdapter(…)} — 새 장비는 상속해 같은 키 자리를 바꿈</text>
+<line x1="1480" y1="3276" x2="2066" y2="3276" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1506.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">NotConnected</text>
+<path d="M1647.0,3290 H1661.0" stroke="#7C3AED" stroke-width="1.6"/><path d="M1671.0,3290 L1661.0,3284.5 L1661.0,3295.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="1675.0" y="3280" width="128.9" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="1683.0" y="3294.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">내장</text>
+<text x="1711.1" y="3294.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">RuntimeError</text>
+<text x="1506.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">EquipmentAdapter</text>
+<path d="M1677.0,3309 H1691.0" stroke="#7C3AED" stroke-width="1.6"/><path d="M1701.0,3309 L1691.0,3303.5 L1691.0,3314.5 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="1705.0" y="3299" width="65.8" height="20" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="1713.0" y="3313.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#64748B">abc</text>
+<text x="1740.1" y="3313.2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">ABC</text>
+<text x="1780.8" y="3313.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">추상 메서드 2</text>
+<text x="1522.0" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">connected</text>
+<text x="1595.5" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1620.5" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ bool</text>
+<text x="1522.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">status</text>
+<text x="1573.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1598.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ str</text>
+<text x="1522.0" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">input_spec</text>
+<text x="1603.0" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1628.0" y="3370.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">추상</text>
+<text x="1522.0" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run</text>
+<text x="1550.5" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(inputs, outdir)</text>
+<text x="1680.5" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<text x="1735.5" y="3389.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">추상</text>
+<text x="1506.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">PendingAdapter</text>
+<text x="1656.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#7C3AED">(EquipmentAdapter)</text>
+<text x="1803.0" y="3408.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">미연결 자리</text>
+<text x="1522.0" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="1588.0" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(key, name, reason, planned_inputs)</text>
+<text x="1522.0" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">connected</text>
+<text x="1595.5" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1620.5" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ False</text>
+<text x="1683.0" y="3446.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의</text>
+<text x="1522.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">status</text>
+<text x="1573.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1598.0" y="3465.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 재정의</text>
+<text x="1522.0" y="3484.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">input_spec</text>
+<text x="1603.0" y="3484.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1628.0" y="3484.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 추상 구현</text>
+<text x="1522.0" y="3503.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run</text>
+<text x="1550.5" y="3503.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(inputs, outdir)</text>
+<text x="1680.5" y="3503.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 추상 구현</text>
+<text x="1506.0" y="3522.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="1551.0" y="3522.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">LPMAdapter</text>
+<text x="1626.0" y="3522.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#7C3AED">(EquipmentAdapter)</text>
+<text x="1773.0" y="3522.0" font-family="'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">LPM 연결</text>
+<text x="1522.0" y="3541.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">input_spec</text>
+<text x="1603.0" y="3541.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="1628.0" y="3541.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 추상 구현</text>
+<text x="1522.0" y="3560.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run</text>
+<text x="1550.5" y="3560.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(inputs, outdir)</text>
+<text x="1680.5" y="3560.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED">▲ 추상 구현</text>
+<rect x="1480" y="3585" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M1490,3598 H1501" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M1506,3598 L1500,3594 L1500,3602 Z" fill="#C2410C"/>
+<text x="1512.0" y="3601.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#13 lpm_run.py</text>
+<text x="1616.6" y="3601.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">run_lpm</text>
+<path d="M1517.0,3499.0 L1513.0,3499.0 Q1509.0,3499.0 1509.0,3495.0 L1509.0,3292.5 Q1509.0,3290.0 1511.5,3290.0 L1498.0,3290.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M1502.0,3290.0 L1495.5,3293.0 L1495.5,3287.0 Z" fill="#94A3B8"/>
+<circle cx="1517.0" cy="3499.0" r="2.2" fill="#94A3B8"/>
+<rect x="1460" y="3169" width="620" height="458" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-13-lpm_run">
+<rect x="2163" y="3173" width="620" height="296" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2160" y="3169" width="620" height="296" rx="8" fill="#FFFFFF"/>
+<path d="M2168,3169 H2772 Q2780,3169 2780,3177 V3227 H2160 V3177 Q2160,3169 2168,3169 Z" fill="#FFEDD5"/>
+<line x1="2160" y1="3227" x2="2780" y2="3227" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M2168,3169 Q2160,3169 2160,3177 V3457 Q2160,3465 2168,3465 Z" fill="#C2410C"/>
+<rect x="2177" y="3179" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="2184.0" y="3194.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#13</text>
+<text x="2221.6" y="3195.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">lpm_run.py</text>
+<rect x="2738.7" y="3180" width="31.3" height="20" rx="10" fill="#C2410C"/>
+<text x="2745.7" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←2</text>
+<text x="2181.0" y="3217.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">앱_LPM자동화\  ·  LPM 계산 흐름  ·  예측 → 공차 → 최적화 → 판정표</text>
+<text x="2180.0" y="3245.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">LPMAdapter.run() 이 부르는 실제 계산. Surrogate 하나를 만들어 두고 evaluate · tol_mc · optimize</text>
+<text x="2180.0" y="3263.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">결과로 JUDGE_COLS 형식 판정표와 결과 파일을 씀</text>
+<line x1="2180" y1="3276" x2="2766" y2="3276" stroke="#E2E8F0" stroke-width="1"/>
+<text x="2206.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">surrogate</text>
+<text x="2279.5" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="2304.5" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ _S</text>
+<text x="2206.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">run_lpm</text>
+<text x="2264.5" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(inp, outdir)</text>
+<text x="2372.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<text x="2206.0" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">write_outputs</text>
+<text x="2309.5" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(outdir, res, rows, summary)</text>
+<text x="2206.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">verify</text>
+<text x="2257.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(outdir)</text>
+<text x="2327.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ dict</text>
+<text x="2206.0" y="3370.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 함수 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">1</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: _f</tspan></text>
+<rect x="2180" y="3393" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M2190,3406 H2201" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M2206,3406 L2200,3402 L2200,3410 Z" fill="#C2410C"/>
+<text x="2212.0" y="3409.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#12 adapters.py</text>
+<text x="2323.5" y="3409.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">JUDGE_COLS</text>
+<rect x="2180" y="3423" width="586" height="24" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.3"/>
+<path d="M2190,3436 H2201" stroke="#C2410C" stroke-width="1.6"/>
+<path d="M2206,3436 L2200,3432 L2200,3440 Z" fill="#C2410C"/>
+<text x="2212.0" y="3439.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#9A3412">#14 lpm_core.py</text>
+<text x="2323.5" y="3439.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="400" fill="#334155">K_TRAIN · Surrogate · check_inputs · export_bdf</text>
+<path d="M2201.0,3309.0 L2197.0,3309.0 Q2193.0,3309.0 2193.0,3305.0 L2193.0,3292.5 Q2193.0,3290.0 2195.5,3290.0 L2198.0,3290.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,3290.0 L2195.5,3293.0 L2195.5,3287.0 Z" fill="#94A3B8"/>
+<path d="M2201.0,3309.0 L2197.0,3309.0 Q2193.0,3309.0 2193.0,3313.0 L2193.0,3325.5 Q2193.0,3328.0 2195.5,3328.0 L2198.0,3328.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,3328.0 L2195.5,3331.0 L2195.5,3325.0 Z" fill="#94A3B8"/>
+<circle cx="2201.0" cy="3309.0" r="2.2" fill="#94A3B8"/>
+<path d="M2195.0,3347.0 L2191.0,3347.0 Q2187.0,3347.0 2187.0,3343.0 L2187.0,3292.5 Q2187.0,3290.0 2189.5,3290.0 L2198.0,3290.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2202.0,3290.0 L2195.5,3293.0 L2195.5,3287.0 Z" fill="#94A3B8"/>
+<circle cx="2195.0" cy="3347.0" r="2.2" fill="#94A3B8"/>
+<rect x="2160" y="3169" width="620" height="296" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+<g id="card-14-lpm_core">
+<rect x="2863" y="3173" width="620" height="504" rx="8" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="2860" y="3169" width="620" height="504" rx="8" fill="#FFFFFF"/>
+<path d="M2868,3169 H3472 Q3480,3169 3480,3177 V3227 H2860 V3177 Q2860,3169 2868,3169 Z" fill="#FFEDD5"/>
+<line x1="2860" y1="3227" x2="3480" y2="3227" stroke="#CBD5E1" stroke-width="1"/>
+<path d="M2868,3169 Q2860,3169 2860,3177 V3665 Q2860,3673 2868,3673 Z" fill="#C2410C"/>
+<rect x="2877" y="3179" width="35.6" height="21" rx="5" fill="#1E293B"/>
+<text x="2884.0" y="3194.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">#14</text>
+<text x="2921.6" y="3195.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#0F172A">lpm_core.py</text>
+<rect x="3438.7" y="3180" width="31.3" height="20" rx="10" fill="#C2410C"/>
+<text x="3445.7" y="3194.0" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">←2</text>
+<text x="2881.0" y="3217.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">앱_LPM자동화\  ·  대리모델 계산 핵심  ·  굳힌 GP 모델(joblib)만 읽음</text>
+<text x="2880.0" y="3245.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">새로 학습하지 않고 굳힌 모델을 읽어 기존 분석 코드(opt1 · tol_mc · surr1)의 함수 · 상수로 예측 · 질량 ·</text>
+<text x="2880.0" y="3263.0" font-family="'Noto Sans KR', sans-serif" font-size="12.5" font-weight="400" fill="#1E293B">공차 · 최적화</text>
+<line x1="2880" y1="3276" x2="3466" y2="3276" stroke="#E2E8F0" stroke-width="1"/>
+<text x="2906.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">class </text>
+<text x="2951.0" y="3294.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#7C3AED">Surrogate</text>
+<text x="2922.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">__init__</text>
+<text x="2988.0" y="3313.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(mdir=MODEL_DIR)</text>
+<text x="2922.0" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">pred</text>
+<text x="2958.0" y="3332.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(X, k=K_TRAIN)</text>
+<text x="2922.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">mass</text>
+<text x="2958.0" y="3351.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(t, bs, rib)</text>
+<text x="2922.0" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">known_nfx</text>
+<text x="2995.5" y="3370.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(t, bs, rib)</text>
+<text x="2922.0" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">evaluate</text>
+<text x="2988.0" y="3389.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(t, bs, rib, k=K_TRAIN, sf=2.0)</text>
+<text x="2922.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">tol_mc</text>
+<text x="2973.0" y="3408.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(t, bs, rib, k=K_TRAIN, sf=2.0, rng=None, ns=T.NS)</text>
+<text x="2922.0" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_grid_preds</text>
+<text x="3010.5" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">()</text>
+<text x="3035.5" y="3427.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ self._grid</text>
+<text x="2922.0" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">_scale</text>
+<text x="2973.0" y="3446.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(P, k)</text>
+<text x="2922.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">optimize</text>
+<text x="2988.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(k=K_TRAIN, sf=2.0, bs_fix=60)</text>
+<text x="3223.0" y="3465.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ res</text>
+<text x="2906.0" y="3484.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">check_inputs</text>
+<text x="3002.0" y="3484.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(t, bs, rib, k, sf)</text>
+<text x="2906.0" y="3503.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">export_bdf</text>
+<text x="2987.0" y="3503.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#334155">(t, bs, rib, k, outdir)</text>
+<text x="3169.5" y="3503.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="400" fill="#0369A1">→ out</text>
+<text x="2906.0" y="3522.0" font-size="11" font-weight="400" fill="#64748B" xml:space="preserve"><tspan font-family="'Noto Sans KR', sans-serif">그 밖 함수 </tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">2</tspan><tspan font-family="'Noto Sans KR', sans-serif">개</tspan><tspan font-family="'JetBrains Mono', Consolas, monospace">: sha16 · sys_quote</tspan></text>
+<rect x="2880" y="3545" width="586" height="24" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="2890" y="3553" width="14" height="10" rx="2" fill="none" stroke="#64748B" stroke-width="1.2"/>
+<text x="2912.0" y="3561.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">surr1  —  분석/surr1.py (카드 밖)</text>
+<rect x="2880" y="3575" width="586" height="24" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="2890" y="3583" width="14" height="10" rx="2" fill="none" stroke="#64748B" stroke-width="1.2"/>
+<text x="2912.0" y="3591.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">opt1  —  분석/opt1.py (카드 밖)  BASE · TG · T_STD · mass · pred</text>
+<rect x="2880" y="3605" width="586" height="24" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="2890" y="3613" width="14" height="10" rx="2" fill="none" stroke="#64748B" stroke-width="1.2"/>
+<text x="2912.0" y="3621.0" font-family="'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#475569">tol_mc  —  분석/tol_mc.py (카드 밖)  NS · SEED · TOL_BS · TOL_RIB · tol_t</text>
+<text x="2880.0" y="3651.0" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="400" fill="#C2410C">응력 = 같은 메시 기준 상대 지표(절대 안전율 결론에 쓰지 않음)</text>
+<path d="M2917.0,3385.0 L2913.0,3385.0 Q2909.0,3385.0 2909.0,3381.0 L2909.0,3368.5 Q2909.0,3366.0 2911.5,3366.0 L2914.0,3366.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,3366.0 L2911.5,3369.0 L2911.5,3363.0 Z" fill="#94A3B8"/>
+<path d="M2917.0,3385.0 L2913.0,3385.0 Q2909.0,3385.0 2909.0,3381.0 L2909.0,3349.5 Q2909.0,3347.0 2911.5,3347.0 L2914.0,3347.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,3347.0 L2911.5,3350.0 L2911.5,3344.0 Z" fill="#94A3B8"/>
+<path d="M2917.0,3385.0 L2913.0,3385.0 Q2909.0,3385.0 2909.0,3381.0 L2909.0,3330.5 Q2909.0,3328.0 2911.5,3328.0 L2914.0,3328.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,3328.0 L2911.5,3331.0 L2911.5,3325.0 Z" fill="#94A3B8"/>
+<path d="M2917.0,3385.0 L2913.0,3385.0 Q2909.0,3385.0 2909.0,3389.0 L2909.0,3477.5 Q2909.0,3480.0 2911.5,3480.0 L2898.0,3480.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2902.0,3480.0 L2895.5,3483.0 L2895.5,3477.0 Z" fill="#94A3B8"/>
+<circle cx="2917.0" cy="3385.0" r="2.2" fill="#94A3B8"/>
+<path d="M2911.0,3461.0 L2907.0,3461.0 Q2903.0,3461.0 2903.0,3457.0 L2903.0,3425.5 Q2903.0,3423.0 2905.5,3423.0 L2914.0,3423.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,3423.0 L2911.5,3426.0 L2911.5,3420.0 Z" fill="#94A3B8"/>
+<path d="M2911.0,3461.0 L2907.0,3461.0 Q2903.0,3461.0 2903.0,3457.0 L2903.0,3444.5 Q2903.0,3442.0 2905.5,3442.0 L2914.0,3442.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,3442.0 L2911.5,3445.0 L2911.5,3439.0 Z" fill="#94A3B8"/>
+<path d="M2911.0,3461.0 L2907.0,3461.0 Q2903.0,3461.0 2903.0,3465.0 L2903.0,3477.5 Q2903.0,3480.0 2905.5,3480.0 L2898.0,3480.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2902.0,3480.0 L2895.5,3483.0 L2895.5,3477.0 Z" fill="#94A3B8"/>
+<circle cx="2911.0" cy="3461.0" r="2.2" fill="#94A3B8"/>
+<path d="M2905.0,3404.0 L2901.0,3404.0 Q2897.0,3404.0 2897.0,3400.0 L2897.0,3330.5 Q2897.0,3328.0 2899.5,3328.0 L2914.0,3328.0" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M2918.0,3328.0 L2911.5,3331.0 L2911.5,3325.0 Z" fill="#94A3B8"/>
+<circle cx="2905.0" cy="3404.0" r="2.2" fill="#94A3B8"/>
+<rect x="2860" y="3169" width="620" height="504" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+</g>
+</g>
+<g id="inner">
+<path d="M2070,3315 V3518" fill="none" stroke="#7C3AED" stroke-width="1.6"/><path d="M2058,3404 H2070" fill="none" stroke="#7C3AED" stroke-width="1.6"/><circle cx="2058" cy="3404" r="2.4" fill="#7C3AED"/><path d="M2058,3518 H2070" fill="none" stroke="#7C3AED" stroke-width="1.6"/><circle cx="2058" cy="3518" r="2.4" fill="#7C3AED"/><path d="M2070,3309 L2064.5,3319 L2075.5,3319 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+</g>
+<g id="lines">
+<path d="M760.0,1376.0 L686.0,1376.0 L686.0,1603.0 L680.0,1603.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M760.0,1376.0 L686.0,1376.0 L686.0,1603.0 L680.0,1603.0" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M680.0,1603.0 L692.0,1597.0 L692.0,1609.0 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<circle cx="760.0" cy="1376.0" r="2.8" fill="#7C3AED"/>
+<path d="M2066.0,1734.0 L2086.0,1734.0 L2086.0,1852.0 L2080.0,1852.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2066.0,1734.0 L2086.0,1734.0 L2086.0,1852.0 L2080.0,1852.0" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<path d="M2080.0,1852.0 L2089.0,1847.5 L2089.0,1856.5 Z" fill="#0F766E"/>
+<circle cx="2066.0" cy="1734.0" r="2.8" fill="#0F766E"/>
+<rect x="2092" y="1783.0" width="36.4" height="18" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1"/><text x="2110.2" y="1796.5" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">HTTP</text>
+<path d="M780.0,1660.0 L750.0,1660.0 L750.0,1271.0 L680.0,1271.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M780.0,1660.0 L750.0,1660.0 L750.0,1271.0 L680.0,1271.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M680.0,1271.0 L689.0,1266.5 L689.0,1275.5 Z" fill="#0F766E"/>
+<circle cx="780.0" cy="1660.0" r="2.8" fill="#0F766E"/>
+<path d="M1366.0,1690.0 L1386.0,1690.0 L1386.0,1271.0 L1460.0,1271.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1366.0,1690.0 L1386.0,1690.0 L1386.0,1271.0 L1460.0,1271.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1460.0,1271.0 L1451.0,1266.5 L1451.0,1275.5 Z" fill="#0F766E"/>
+<circle cx="1366.0" cy="1690.0" r="2.8" fill="#0F766E"/>
+<path d="M2180.0,1700.0 L2086.0,1700.0 L2086.0,1271.0 L2080.0,1271.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2180.0,1700.0 L2086.0,1700.0 L2086.0,1271.0 L2080.0,1271.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2080.0,1271.0 L2089.0,1266.5 L2089.0,1275.5 Z" fill="#0F766E"/>
+<circle cx="2180.0" cy="1700.0" r="2.8" fill="#0F766E"/>
+<path d="M2880.0,1994.0 L2786.0,1994.0 L2786.0,1271.0 L2780.0,1271.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2880.0,1994.0 L2786.0,1994.0 L2786.0,1271.0 L2780.0,1271.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2780.0,1271.0 L2789.0,1266.5 L2789.0,1275.5 Z" fill="#0F766E"/>
+<circle cx="2880.0" cy="1994.0" r="2.8" fill="#0F766E"/>
+<path d="M666.0,3644.0 L686.0,3644.0 L686.0,3185.0 L760.0,3185.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M666.0,3644.0 L686.0,3644.0 L686.0,3185.0 L760.0,3185.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<path d="M760.0,3185.0 L751.0,3180.5 L751.0,3189.5 Z" fill="#C2410C"/>
+<circle cx="666.0" cy="3644.0" r="2.8" fill="#C2410C"/>
+<path d="M780.0,3496.0 L750.0,3496.0 L750.0,3193.0 L680.0,3193.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M780.0,3496.0 L750.0,3496.0 L750.0,3193.0 L680.0,3193.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M680.0,3193.0 L689.0,3188.5 L689.0,3197.5 Z" fill="#C2410C"/>
+<circle cx="780.0" cy="3496.0" r="2.8" fill="#C2410C"/>
+<path d="M1366.0,3526.0 L1386.0,3526.0 L1386.0,3185.0 L1460.0,3185.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1366.0,3526.0 L1386.0,3526.0 L1386.0,3185.0 L1460.0,3185.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1460.0,3185.0 L1451.0,3180.5 L1451.0,3189.5 Z" fill="#C2410C"/>
+<circle cx="1366.0" cy="3526.0" r="2.8" fill="#C2410C"/>
+<path d="M2066.0,3597.0 L2086.0,3597.0 L2086.0,3185.0 L2160.0,3185.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2066.0,3597.0 L2086.0,3597.0 L2086.0,3185.0 L2160.0,3185.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2160.0,3185.0 L2151.0,3180.5 L2151.0,3189.5 Z" fill="#C2410C"/>
+<circle cx="2066.0" cy="3597.0" r="2.8" fill="#C2410C"/>
+<path d="M2180.0,3405.0 L2150.0,3405.0 L2150.0,3193.0 L2080.0,3193.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2180.0,3405.0 L2150.0,3405.0 L2150.0,3193.0 L2080.0,3193.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2080.0,3193.0 L2089.0,3188.5 L2089.0,3197.5 Z" fill="#C2410C"/>
+<circle cx="2180.0" cy="3405.0" r="2.8" fill="#C2410C"/>
+<path d="M2766.0,3435.0 L2786.0,3435.0 L2786.0,3185.0 L2860.0,3185.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2766.0,3435.0 L2786.0,3435.0 L2786.0,3185.0 L2860.0,3185.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2860.0,3185.0 L2851.0,3180.5 L2851.0,3189.5 Z" fill="#C2410C"/>
+<circle cx="2766.0" cy="3435.0" r="2.8" fill="#C2410C"/>
+<path d="M666.0,1904.0 L694.0,1904.0 L694.0,1185.0 L1450.0,1185.0 L1450.0,1279.0 L1460.0,1279.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M666.0,1904.0 L694.0,1904.0 L694.0,1185.0 L1450.0,1185.0 L1450.0,1279.0 L1460.0,1279.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1460.0,1279.0 L1451.0,1274.5 L1451.0,1283.5 Z" fill="#0F766E"/>
+<circle cx="666.0" cy="1904.0" r="2.8" fill="#0F766E"/>
+<path d="M666.0,1934.0 L742.0,1934.0 L742.0,1193.0 L1394.0,1193.0 L1394.0,1569.0 L1460.0,1569.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M666.0,1934.0 L742.0,1934.0 L742.0,1193.0 L1394.0,1193.0 L1394.0,1569.0 L1460.0,1569.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M1460.0,1569.0 L1451.0,1564.5 L1451.0,1573.5 Z" fill="#0F766E"/>
+<circle cx="666.0" cy="1934.0" r="2.8" fill="#0F766E"/>
+<path d="M2880.0,1964.0 L2850.0,1964.0 L2850.0,1185.0 L2150.0,1185.0 L2150.0,1279.0 L2080.0,1279.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M2880.0,1964.0 L2850.0,1964.0 L2850.0,1185.0 L2150.0,1185.0 L2150.0,1279.0 L2080.0,1279.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2080.0,1279.0 L2089.0,1274.5 L2089.0,1283.5 Z" fill="#0F766E"/>
+<circle cx="2880.0" cy="1964.0" r="2.8" fill="#0F766E"/>
+<path d="M666.0,3682.0 L694.0,3682.0 L694.0,3099.0 L1450.0,3099.0 L1450.0,3193.0 L1460.0,3193.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M666.0,3682.0 L694.0,3682.0 L694.0,3099.0 L1450.0,3099.0 L1450.0,3193.0 L1460.0,3193.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<path d="M1460.0,3193.0 L1451.0,3188.5 L1451.0,3197.5 Z" fill="#C2410C"/>
+<circle cx="666.0" cy="3682.0" r="2.8" fill="#C2410C"/>
+<path d="M1366.0,3556.0 L1394.0,3556.0 L1394.0,3107.0 L2094.0,3107.0 L2094.0,3201.0 L2160.0,3201.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1366.0,3556.0 L1394.0,3556.0 L1394.0,3107.0 L2094.0,3107.0 L2094.0,3201.0 L2160.0,3201.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2160.0,3201.0 L2151.0,3196.5 L2151.0,3205.5 Z" fill="#C2410C"/>
+<circle cx="1366.0" cy="3556.0" r="2.8" fill="#C2410C"/>
+<path d="M1366.0,3586.0 L1442.0,3586.0 L1442.0,3115.0 L2850.0,3115.0 L2850.0,3193.0 L2860.0,3193.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1366.0,3586.0 L1442.0,3586.0 L1442.0,3115.0 L2850.0,3115.0 L2850.0,3193.0 L2860.0,3193.0" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M2860.0,3193.0 L2851.0,3188.5 L2851.0,3197.5 Z" fill="#C2410C"/>
+<circle cx="1366.0" cy="3586.0" r="2.8" fill="#C2410C"/>
+</g>
+<g id="foot">
+<text x="60.0" y="3786.0" font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="400" fill="#64748B">class · 부모 · 메서드 · 인자(기본값) · 반환식 · 같은 파일 안 호출 · import 호출 · ←N 은 실제 소스를 ast 로 읽어 자동 생성  ·  라이브러리 재정의는 .venv 의 secsgem 과 이름 대조  ·  프로세스 실행 · ctx 주입 · HTTP 칩은 소스 문자열로 근거 확인  ·  생성: 분석/클래스플로우/make_inherit.py (카드 그리기는 make_classflow.py 를 import)</text>
+</g>
+</svg>
