@@ -103,6 +103,7 @@ NFX 해석 데이터셋부터 대리모델 비교, 묶음 업로드와 원격 �
 
 [![클래스, 함수 호출 플로우 미리보기](docs/classflow/lpm_classflow_preview.png)](docs/classflow/lpm_classflow.svg)
 
+- **[피그마에서 확대해서 보기](https://www.figma.com/design/lOfPHD5jObyztbP33wCFfA/LPM-AI-%EB%8C%80%EB%A6%AC%EB%AA%A8%EB%8D%B8-%ED%81%B4%EB%9E%98%EC%8A%A4-%ED%94%8C%EB%A1%9C%EC%9A%B0?node-id=1-2)** (다운로드 없이 열림, 보기 전용)
 - 원본 SVG: [`docs/classflow/lpm_classflow.svg`](docs/classflow/lpm_classflow.svg)
 
 ### 3-3. 장비연동 앱 클래스 상속 구조
@@ -111,6 +112,7 @@ NFX 해석 데이터셋부터 대리모델 비교, 묶음 업로드와 원격 �
 
 [![장비연동 클래스 상속 미리보기](docs/classflow/lpm_equipment_inheritance_preview.png)](docs/classflow/lpm_equipment_inheritance.svg)
 
+- **[피그마에서 확대해서 보기](https://www.figma.com/design/lOfPHD5jObyztbP33wCFfA/LPM-AI-%EB%8C%80%EB%A6%AC%EB%AA%A8%EB%8D%B8-%ED%81%B4%EB%9E%98%EC%8A%A4-%ED%94%8C%EB%A1%9C%EC%9A%B0?node-id=1-3842)** (다운로드 없이 열림, 보기 전용)
 - 원본 SVG: [`docs/classflow/lpm_equipment_inheritance.svg`](docs/classflow/lpm_equipment_inheritance.svg)
 
 ---
