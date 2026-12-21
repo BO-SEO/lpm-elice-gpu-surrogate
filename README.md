@@ -292,6 +292,32 @@ CPU 재실행은 2,532.9초가 걸렸고 RMSE 중앙값과 모델 수는 GPU 결
 | [4] 데이터 양 영향 분석 | [`04_data_amount_analysis.ipynb`](notebooks/04_data_amount_analysis.ipynb) | [보기](docs/screenshots/23_notebook_data_amount_code_and_table.png) |
 | [5] 재학습, [6] 불확실성 보정 | [`05_retrain_and_calibration.ipynb`](notebooks/05_retrain_and_calibration.ipynb) | [보기](docs/screenshots/27_notebook_5_6_retrain_calibration.png) |
 | [7] CPU 대 GPU, [8] [4] CPU 재실행 | [`06_cpu_vs_gpu_timing.ipynb`](notebooks/06_cpu_vs_gpu_timing.ipynb) | [보기](docs/screenshots/28_notebook_7_8_cpu_vs_gpu_timing.png) |
+| [9] 모델 비교군 확장(CPU, 로컬) | [`07_model_comparison_cpu.ipynb`](notebooks/07_model_comparison_cpu.ipynb) | [보기](docs/screenshots/29_notebook_9_model_comparison_cpu.png) |
+
+### 5-7. [9] 모델 비교군 확장과 모델 사용 범위 (CPU, 12/21)
+
+선생님 질문: "다른 모델과 얼마나 차이 나는가, GP 와 MLP 앙상블을 고른 것이 맞는가". 랜덤 포레스트, 그래디언트 부스팅, SVR, kNN, 단일 MLP 를 더해 같은 데이터, 같은 5-fold 분할, 같은 전처리로 로컬 PC CPU 에서 직접 실행했다. 새 모델의 하이퍼파라미터는 학습 폴드 안의 안쪽 5-fold 로만 골라 평가 점이 새지 않는다. 아래 그림은 노트북을 실제로 실행한 출력 캡처다.
+
+![판 응력 9개 모델 비교 실행 캡처](docs/screenshots/30_capture_model_comparison_table.png)
+
+- 판 응력 범위 안 오차(5-fold MAPE)는 GP 가 1.95 % 로 가장 작다. 78 판정(학습에 안 쓴 NFX 13형상 × 시나리오 6)에서 위험 오판 0 은 GP 와 MLP 앙상블뿐이다(트리 계열, SVR, kNN 은 2~6건).
+- 단일 MLP 는 시드 0 에서 96.2 % 로 GP 보다 높았지만, 시드 0~4 에서 위험 오판이 0~1건으로 바뀐다. 그래서 시드 5개 평균(앙상블)으로 쓴다.
+- GP 는 학습 범위 끝에 약하다. 두께 끝 20 % 를 빼고 학습하면 GP 오차는 15.3 %, 20.1 % 이고 MLP 앙상블은 6.4 %, 4.5 % 다.
+
+![MLP 앙상블 시드 묶음 10개 실행 캡처](docs/screenshots/31_capture_mlp_ensemble_seed_bundles.png)
+
+- MLP 앙상블 시드 묶음 10개: 5-fold MAPE 2.83~3.07 %, 78 판정 94.9~98.7 %, 위험 오판 10묶음 모두 0. GP 와 평균 또는 큰 값 조합은 단독보다 낫지 않아 섞지 않는다.
+
+모델 사용 범위(예측 모델 세 가지, 최종 판정은 NFX):
+
+| 상황 | 쓰는 모델 | 근거(실행 숫자) |
+|---|---|---|
+| 바퀴 하중(옆 가속도, 단차) | 두 구간 선형(정역학, 바퀴 뜸 경계 a_y 0.0571 g) | 5-fold MAE 0.054 kgf 로 GP 0.074 보다 정확, a_y 상위 외삽 0.001 kgf 미만(GP 8.5) |
+| 판 응력, 학습 범위 안쪽(t 6.5~14 mm) | GP | 범위 안 오차 최소 1.95 %, 위험 오판 0, σ 보정배수 1.49~1.59 라 ±2σ 를 최적화, 공차 몬테카를로 제약에 씀 |
+| 판 응력, 범위 끝(t 6.5 이하, 14 mm 이상) 또는 밖 | GP 와 MLP 앙상블 평균을 함께 봄 | 끝 구간 오차 GP 15~20 %, 앙상블 4~6 %. 앙상블 σ 는 보정배수 4.43~5.12 라 폭은 쓰지 않음 |
+| 최종 후보, 두 모델 판정이 다를 때 | NFX 재해석 | 대리모델은 후보 선정, 판정은 해석 값 |
+
+실행 코드는 [`code/cpu_compare/`](code/cpu_compare/)(`baseline_compare_ml.py`, `mlp_ens_seed_repeat.py`), 결과는 `results/baseline_compare_ml.json`, `results/mlp_ens_seed_repeat.json` 이다. 두 스크립트는 로컬 작업 폴더의 학습 데이터와 해석 모듈을 불러오므로 이 저장소만으로는 다시 실행되지 않는다. xgboost 가 설치돼 있지 않아 그래디언트 부스팅은 sklearn HistGradientBoostingRegressor 로 했다.
 
 ## 6. CPU 대 GPU 시간
 
@@ -459,8 +485,9 @@ python run_secure.py decrypt <결과.enc> <풀 폴더>   # 내 PC에서 결과 �
 | `code/kit_v2/timing.py` | [7] CPU 대 GPU 시간 측정 |
 | `code/compare_elice.py` | 앨리스 결과와 로컬 RTX 3060 결과 비교 |
 | `code/alice_launcher.py` | 실행기(GUI와 명령줄) 소스 |
+| `code/cpu_compare/` | [9] 모델 비교군 확장(로컬 CPU): 9개 모델 비교, MLP 앙상블 시드 묶음 반복 |
 | `results/` | 실행 결과 요약: 복원 요약, 로컬 비교표, 그림, 단계별 시간, 환경, nvidia-smi, 모델 버전 기록, 실행 로그 |
-| `notebooks/` | 실험별 실행 코드와 결과 표를 함께 보여 주는 노트북 6개(01~06). 5-6절 참고 |
+| `notebooks/` | 실험별 실행 코드와 결과 표를 함께 보여 주는 노트북 7개(01~07). 5-6절 참고 |
 | `docs/screenshots/` | 실행 과정 캡처(민감 정보 가림) |
 
 이 저장소에 없는 것: 학습 데이터(가명화된 표), 암호화 묶음, 실행 파일(exe), 키와 접속 설정, 원래 단위 복원 대응표와 복원 스크립트. 따라서 코드는 구조와 흐름을 보여 주기 위한 것이고, 데이터 없이는 그대로 재실행되지 않는다.
