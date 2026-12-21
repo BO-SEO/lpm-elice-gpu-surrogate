@@ -84,6 +84,14 @@ flowchart LR
     E2 --> C
 ```
 
+### 3-2. 파일별 클래스, 함수 호출 플로우
+
+NFX 해석 데이터셋부터 대리모델 비교, 묶음 업로드와 원격 실행, 엘리스 GPU [0]~[8], 복원과 보고서 갱신까지 코드 파일 28개를 파일 1개당 카드 1개로 그렸다. 카드마다 함수, 인자, 반환값과 호출 화살표가 있고, 실제로 이어서 실행되는 경로는 초록 테두리로 표시했다. 글자가 작으므로 SVG 를 열어 확대해서 본다. 접속 정보와 키 값은 그림에 없다(창에서 입력, 실행할 때 표준 입력).
+
+[![클래스, 함수 호출 플로우 미리보기](docs/classflow/lpm_classflow_preview.png)](docs/classflow/lpm_classflow.svg)
+
+- 원본 SVG: [`docs/classflow/lpm_classflow.svg`](docs/classflow/lpm_classflow.svg)
+
 ---
 
 ## 4. 단계별 실험 [0]~[8]
