@@ -1,0 +1,127 @@
+{
+ "schema": "lpm.model_version/1",
+ "model_name": "lpm_plate_stress_gp",
+ "version": "20261221_0211-50c265c4",
+ "created_at": "2026-12-21T02:11:06",
+ "task": "retrain",
+ "status": "trained",
+ "algorithm": "TorchGP ARD Matern 5/2 + 잡음, 입력 log t·표준화, 출력 log y·표준화 (반출 전 변환)",
+ "hyperparams": {
+  "iters": 300,
+  "lr": 0.05,
+  "starts": 3,
+  "seed": 0
+ },
+ "data": {
+  "train_file": "t2.csv",
+  "train_sha256": "d546ddf2c6ad1dec7c88910c83bfed23bced5bdcac62fcc3c46702d5566675e0",
+  "n_train": 50,
+  "holdout_file": "h2.csv",
+  "holdout_sha256": "7781543fe512f6236b623ac1a076f3c2ea750679520bd52b5aae419a806ebda6",
+  "n_holdout": 13,
+  "features": [
+   "x1",
+   "x2",
+   "x3"
+  ],
+  "targets": [
+   "y1",
+   "y2",
+   "y3",
+   "y4",
+   "y5",
+   "y6",
+   "y7",
+   "y8",
+   "y9"
+  ],
+  "pseudonymized": true,
+  "normalized": true,
+  "internal_source_sha256": null
+ },
+ "code": {
+  "files": {
+   "elice_run.py": "22139f78014fd9669ab8d668c9c86a28cb53f02da41f13260ec0907944def4e4",
+   "extra_v2.py": "cf31e3bd194f6cc2e9b95457ae64b2298af3f7b2fed37134a50ba3f7cd32895d",
+   "gp_torch.py": "c6c72a83d083b26e90cc5bf3de5791e2ec2ad364c3acdafe97b01ec4f9bc8cb7",
+   "gpu_train.py": "7a48cbfc4bd402756f51172f5470a0ad58aef56029a1bf6886738d41bcfe6b5f",
+   "precision_gpu.py": "3b3db1210c83d016bd8ebb80313b28e90af17e20dd8398bdd2e092b4173fac78",
+   "timing.py": "fe0e0182a2305db4b5d9f480aa5372864c6c8b0f772ed3a09bb4b1fdbcb13177",
+   "config.json": "cb4c461cbd4bc2022a53fb84fdd00b9a35a4e2807fbc0922c368d3bf9124affb"
+  },
+  "code_sha256": "50c265c4fcc843ecd41b64818b399df6003d506546c533c5347bfef250a98dfe"
+ },
+ "env": {
+  "gpu": "NVIDIA A100 80GB PCIe MIG 2g.20gb",
+  "gpu_메모리_GiB": 19.5,
+  "cpu_모델": "Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz",
+  "cpu_논리코어": 4,
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "numpy": "2.2.6",
+  "sklearn": "1.7.2",
+  "python": "3.10.13",
+  "OS": "Linux-7.0.0-38-generic-x86_64-with-glibc2.35",
+  "호스트": "259886eaf99c"
+ },
+ "device": "cuda",
+ "train_seconds": 47.3,
+ "metrics_normalized": {
+  "holdout": {
+   "y1": {
+    "R2": 0.9938,
+    "MAE_정규화": 0.0562
+   },
+   "y2": {
+    "R2": 1.0,
+    "MAE_정규화": 0.0029
+   },
+   "y3": {
+    "R2": 0.9935,
+    "MAE_정규화": 0.0285
+   },
+   "y4": {
+    "R2": 0.9941,
+    "MAE_정규화": 0.0579
+   },
+   "y5": {
+    "R2": 1.0,
+    "MAE_정규화": 0.0019
+   },
+   "y6": {
+    "R2": 0.994,
+    "MAE_정규화": 0.0276
+   },
+   "y7": {
+    "R2": 0.9875,
+    "MAE_정규화": 0.0804
+   },
+   "y8": {
+    "R2": 1.0,
+    "MAE_정규화": 0.0039
+   },
+   "y9": {
+    "R2": 0.9957,
+    "MAE_정규화": 0.0248
+   }
+  },
+  "cv5_R2": {
+   "y1": 0.9943,
+   "y2": 1.0,
+   "y3": 0.9989,
+   "y4": 0.9873,
+   "y5": 1.0,
+   "y6": 0.999,
+   "y7": 0.9853,
+   "y8": 0.9998,
+   "y9": 0.9996,
+   "y10": 0.9525,
+   "y11": 0.9655
+  }
+ },
+ "metrics_original": null,
+ "artifact": {
+  "params_file": "model_params.json",
+  "params_sha256": "64116bc63c3829d784fe707256b680492b365240711bcfb9454836a2ac278eec"
+ }
+}
