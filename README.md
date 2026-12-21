@@ -101,7 +101,7 @@ flowchart LR
 
 NFX 해석 데이터셋부터 대리모델 비교, 묶음 업로드와 원격 실행, 엘리스 GPU [0]~[8], 복원과 보고서 갱신까지 코드 파일 28개를 파일 1개당 카드 1개로 그렸다. 카드마다 함수, 인자, 반환값과 호출 화살표가 있고, 실제로 이어서 실행되는 경로는 초록 테두리로 표시했다. 글자가 작으므로 SVG 를 열어 확대해서 본다. 접속 정보와 키 값은 그림에 없다(창에서 입력, 실행할 때 표준 입력).
 
-[![클래스, 함수 호출 플로우 미리보기](docs/classflow/lpm_classflow_preview.png)](docs/classflow/lpm_classflow.svg)
+[![클래스, 함수 호출 플로우 미리보기](docs/classflow/lpm_classflow_preview.png)](https://www.figma.com/design/lOfPHD5jObyztbP33wCFfA/LPM-AI-%EB%8C%80%EB%A6%AC%EB%AA%A8%EB%8D%B8-%ED%81%B4%EB%9E%98%EC%8A%A4-%ED%94%8C%EB%A1%9C%EC%9A%B0?node-id=1-2)
 
 - **[피그마에서 확대해서 보기](https://www.figma.com/design/lOfPHD5jObyztbP33wCFfA/LPM-AI-%EB%8C%80%EB%A6%AC%EB%AA%A8%EB%8D%B8-%ED%81%B4%EB%9E%98%EC%8A%A4-%ED%94%8C%EB%A1%9C%EC%9A%B0?node-id=1-2)** (다운로드 없이 열림, 보기 전용)
 - 원본 SVG: [`docs/classflow/lpm_classflow.svg`](docs/classflow/lpm_classflow.svg)
@@ -110,7 +110,7 @@ NFX 해석 데이터셋부터 대리모델 비교, 묶음 업로드와 원격 �
 
 같은 프로젝트에서 대리모델을 장비 쪽에 붙이는 앱(DB, SECS/GEM 가상 장비와 호스트)의 구조다. 장비는 `EquipmentAdapter(ABC)` 를 상속한 어댑터의 `predict()` 하나만 부르고, 새 장비는 같은 부모를 상속해 `ADAPTERS` 의 자리를 바꿔 붙인다. 빈 삼각형은 상속, 실선은 import 후 호출, 점선은 주입 객체로 호출이다. 실제 소스를 ast 로 읽어 자동으로 그렸다. 주소, 포트, 키 값은 환경 변수와 설정 파일에만 있고 그림에는 없다.
 
-[![장비연동 클래스 상속 미리보기](docs/classflow/lpm_equipment_inheritance_preview.png)](docs/classflow/lpm_equipment_inheritance.svg)
+[![장비연동 클래스 상속 미리보기](docs/classflow/lpm_equipment_inheritance_preview.png)](https://www.figma.com/design/lOfPHD5jObyztbP33wCFfA/LPM-AI-%EB%8C%80%EB%A6%AC%EB%AA%A8%EB%8D%B8-%ED%81%B4%EB%9E%98%EC%8A%A4-%ED%94%8C%EB%A1%9C%EC%9A%B0?node-id=1-3842)
 
 - **[피그마에서 확대해서 보기](https://www.figma.com/design/lOfPHD5jObyztbP33wCFfA/LPM-AI-%EB%8C%80%EB%A6%AC%EB%AA%A8%EB%8D%B8-%ED%81%B4%EB%9E%98%EC%8A%A4-%ED%94%8C%EB%A1%9C%EC%9A%B0?node-id=1-3842)** (다운로드 없이 열림, 보기 전용)
 - 원본 SVG: [`docs/classflow/lpm_equipment_inheritance.svg`](docs/classflow/lpm_equipment_inheritance.svg)
