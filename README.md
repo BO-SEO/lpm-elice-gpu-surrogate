@@ -264,6 +264,19 @@ CPU 재실행은 2,532.9초가 걸렸고 RMSE 중앙값과 모델 수는 GPU 결
 
 ---
 
+### 5-6. 실험별 실행 코드와 결과 노트북
+
+각 실험을 만든 실행 코드, 채점 코드, 결과 표를 한 노트북에 모았다. 코드 셀의 출력은 실제 실행 로그이거나 이 저장소의 결과 파일로 실제 실행한 값이다. 실험 실행 셀은 GPU와 학습 데이터가 필요해서 다시 실행하지 않고 실제 로그를 붙였다.
+
+| 실험 | 노트북 | 캡처 |
+|---|---|---|
+| [1] MLP 5시드 앙상블 대 GP | [`01_mlp_vs_gp.ipynb`](notebooks/01_mlp_vs_gp.ipynb) | [보기](docs/screenshots/24_notebook_1_mlp_vs_gp.png) |
+| [2] 50형상 GP, GPU 대 CPU | [`02_gp50_gpu_vs_cpu.ipynb`](notebooks/02_gp50_gpu_vs_cpu.ipynb) | [보기](docs/screenshots/25_notebook_2_gp50_gpu_vs_cpu.png) |
+| [3] 50형상 모델 비교 | [`03_model_comparison.ipynb`](notebooks/03_model_comparison.ipynb) | [보기](docs/screenshots/26_notebook_3_model_comparison.png) |
+| [4] 데이터 양 영향 분석 | [`04_data_amount_analysis.ipynb`](notebooks/04_data_amount_analysis.ipynb) | [보기](docs/screenshots/23_notebook_data_amount_code_and_table.png) |
+| [5] 재학습, [6] 불확실성 보정 | [`05_retrain_and_calibration.ipynb`](notebooks/05_retrain_and_calibration.ipynb) | [보기](docs/screenshots/27_notebook_5_6_retrain_calibration.png) |
+| [7] CPU 대 GPU, [8] [4] CPU 재실행 | [`06_cpu_vs_gpu_timing.ipynb`](notebooks/06_cpu_vs_gpu_timing.ipynb) | [보기](docs/screenshots/28_notebook_7_8_cpu_vs_gpu_timing.png) |
+
 ## 6. CPU 대 GPU 시간
 
 | 작업 | CPU 초 | GPU 초 | CPU÷GPU |
@@ -431,7 +444,7 @@ python run_secure.py decrypt <결과.enc> <풀 폴더>   # 내 PC에서 결과 �
 | `code/compare_elice.py` | 앨리스 결과와 로컬 RTX 3060 결과 비교 |
 | `code/alice_launcher.py` | 실행기(GUI와 명령줄) 소스 |
 | `results/` | 실행 결과 요약: 복원 요약, 로컬 비교표, 그림, 단계별 시간, 환경, nvidia-smi, 모델 버전 기록, 실행 로그 |
-| `notebooks/04_data_amount_analysis.ipynb` | [4] 표 6-4를 만든 코드와 결과를 함께 보여 주는 노트북 |
+| `notebooks/` | 실험별 실행 코드와 결과 표를 함께 보여 주는 노트북 6개(01~06). 5-6절 참고 |
 | `docs/screenshots/` | 실행 과정 캡처(민감 정보 가림) |
 
 이 저장소에 없는 것: 학습 데이터(가명화된 표), 암호화 묶음, 실행 파일(exe), 키와 접속 설정, 원래 단위 복원 대응표와 복원 스크립트. 따라서 코드는 구조와 흐름을 보여 주기 위한 것이고, 데이터 없이는 그대로 재실행되지 않는다.
