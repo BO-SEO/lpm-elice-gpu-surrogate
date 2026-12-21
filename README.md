@@ -238,6 +238,10 @@ CPU 재실행은 2,532.9초가 걸렸고 RMSE 중앙값과 모델 수는 GPU 결
 
 오차는 학습에 쓰지 않은 NFX 13형상의 평균 오차 중앙값이다. 판정 정답률은 78개 판정(13형상 x 시나리오 6개) 기준이고, 위험 오판은 허용 초과를 허용 이하로 잘못 판정한 건수다.
 
+이 표를 만든 실행 코드와 결과를 한 화면에 모은 노트북: [`notebooks/04_data_amount_analysis.ipynb`](notebooks/04_data_amount_analysis.ipynb) (① 실험 실행 코드와 실제 로그, ② 채점 코드, ③ 요약 표와 그래프). ①은 GPU와 학습 데이터가 필요해 다시 실행하지 않고 실제 실행 로그를 출력으로 붙였다. ②와 ③은 이 저장소의 `results/precision_gpu_summary.csv`로 실제 실행한 결과다.
+
+![노트북: 코드와 결과 표](docs/screenshots/23_notebook_data_amount_code_and_table.png)
+
 ![데이터 양 영향 분석](images/fig_data_amount.png)
 
 *왼쪽: 학습 형상 수별 검증 오차(GP는 200회 중 10~90% 범위 표시). 오른쪽: 판정 정답률과 위험 오판. 응력은 같은 모델(h 2.5, 1t 평가응력) 기준 지표이며 절대 안전율이 아니다. 허용 122.5 MPa(245 ÷ 2)는 가정이다.*
@@ -427,6 +431,7 @@ python run_secure.py decrypt <결과.enc> <풀 폴더>   # 내 PC에서 결과 �
 | `code/compare_elice.py` | 앨리스 결과와 로컬 RTX 3060 결과 비교 |
 | `code/alice_launcher.py` | 실행기(GUI와 명령줄) 소스 |
 | `results/` | 실행 결과 요약: 복원 요약, 로컬 비교표, 그림, 단계별 시간, 환경, nvidia-smi, 모델 버전 기록, 실행 로그 |
+| `notebooks/04_data_amount_analysis.ipynb` | [4] 표 6-4를 만든 코드와 결과를 함께 보여 주는 노트북 |
 | `docs/screenshots/` | 실행 과정 캡처(민감 정보 가림) |
 
 이 저장소에 없는 것: 학습 데이터(가명화된 표), 암호화 묶음, 실행 파일(exe), 키와 접속 설정, 원래 단위 복원 대응표와 복원 스크립트. 따라서 코드는 구조와 흐름을 보여 주기 위한 것이고, 데이터 없이는 그대로 재실행되지 않는다.
