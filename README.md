@@ -69,39 +69,7 @@ LPM(로드포트) 하단 캐스터 받침판의 구조해석 데이터로 **GP(�
 
 ## 3. Python 흐름도
 
-### 3-1. 전체 파이프라인(로컬 PC에서 클라우드 GPU까지)
-
-```mermaid
-flowchart TD
-    A["구조해석 결과 표 (CSV)<br/>설계 변수 3개, 응답 여러 개"] --> B["전처리<br/>log 변환, 표준화"]
-    B --> C["가명화<br/>학습 열만 x1..x3, y1..yN 으로 변경"]
-    C --> D["make_kit_v2.py<br/>코드와 데이터를 묶음으로 만들고 암호화<br/>AES-256-GCM, scrypt 키 유도"]
-    D --> E["lpm_kit_v2.enc 와 run_secure.py<br/>scp 로 엘리스 인스턴스에 업로드"]
-    E --> F["run_secure.py start<br/>키는 표준입력으로 전달, 묶음 복호화"]
-    F --> G["elice_run.py<br/>[0]~[8] 학습 실험 (PyTorch, CUDA)"]
-    G --> H["결과 zip 을 암호화 + SHA-256<br/>원격 작업 폴더 삭제"]
-    H --> I["scp 로 결과 회수<br/>해시 확인, 복호화"]
-    I --> J["restore_score.py<br/>정규화 값을 원래 단위로 복원, 점수 계산"]
-    J --> K["compare_elice.py<br/>로컬 RTX 3060 결과와 비교"]
-    K --> L["run_21.py, fill_placeholders.py<br/>보고서와 발표 수치 자동 갱신"]
-```
-
-### 3-2. 원격에서 도는 학습 실험 흐름 [0]~[8]
-
-```mermaid
-flowchart TD
-    S0["[0] 환경 기록<br/>OS, CPU, torch, CUDA, GPU, 묶음 SHA-256"] --> S1
-    S1["[1] 1차 데이터셋 100행 + 검증 8건<br/>MLP 5시드 앙상블 대 GP<br/>80/20 분할, 5-fold, 검증 8건"] --> S2
-    S2["[2] 판 응력 50형상 GP (TorchGP)<br/>5-fold, GPU 와 CPU 모두 실행해 빠른 쪽 채택"] --> S3
-    S3["[3] 50형상 모델 비교<br/>MLP 3구조 x 5시드 대 GP<br/>5-fold x 분할 3회"] --> S4
-    S4["[4] 데이터 양 영향 분석<br/>학습 형상 수 10~50 x 반복 200<br/>GP, MLP 배치 학습, 모델 22,414개"] --> S5
-    S5["[5] 50형상 전체로 GP 9개 재학습<br/>모델 버전 기록 (해시 포함)"] --> S6
-    S6["[6] 불확실성 보정<br/>GP σ 대 MLP deep ensemble<br/>홀드아웃 117값, 5-fold 450값"] --> S7
-    S7["[7] CPU 대 GPU 시간 측정<br/>같은 작업을 장치만 바꿔 실측"] --> S8
-    S8["[8] [4] 전체를 CPU 로 재실행<br/>같은 코드, 같은 시드, 시간 실측"]
-```
-
-### 3-3. 모델링 한 건의 내부 흐름(GP, MLP)
+### 3-1. 모델링 한 건의 내부 흐름(GP, MLP)
 
 ```mermaid
 flowchart LR
