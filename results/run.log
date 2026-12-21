@@ -80,7 +80,7 @@ y11        0.9655   0.0833    26.0
   │cpu 
   │cpu [2] 판 응력 50형상 GPU 가우스 과정 (TorchGP, 장치 cpu) 5-fold 1회 시드 0 — 정규화 공간
   │cpu 목표             R2      MAE       초
-  │cpu /home/elicer/lpm_elice/_work_results_elice_20261221_1013/kit/gp_torch.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  │cpu <원격 작업 폴더>/kit/gp_torch.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
   │cpu Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
   │cpu   v = float(self._nll(Xt, yt, p, n))
   │cpu y1         0.9943   0.0612     7.2
@@ -182,4 +182,4 @@ y11        0.9655   0.0833    26.0
   │cpu   [4] 합계 2532.9초, 학습한 모델 22414개
 
 단계별 초: {'1': 544.4, '2': 347.5, '3': 2321.7, '4': 205.6, '5': 47.3, '6': 618.2, '7': 190.4, '8': 2536.6}
-전체 6812초. 결과 폴더: /home/elicer/lpm_elice/_work_results_elice_20261221_1013/out/results_elice_20261221_1013
+전체 6812초. 결과 폴더: <원격 작업 폴더>/out/results_elice_20261221_1013
