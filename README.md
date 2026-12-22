@@ -431,6 +431,14 @@ CPU 재실행은 2,532.9초가 걸렸고 RMSE 중앙값과 모델 수는 GPU 결
 | 6 | 결과 받기 | 암호화된 결과(16,976 KB)를 받아 해시 일치 확인 후 복호화, 원격 폴더 삭제 |
 | 7 | 비교, 그림 | 원래 단위로 복원해 점수 계산, 로컬 RTX 3060 결과와 대조, 비교표와 그림 생성 |
 
+**실행기 사용 설명서**: [docs/manual/runner_manual_ko.pdf](docs/manual/runner_manual_ko.pdf)(7쪽). 처음 쓰는 사람이 이 순서대로 따라 할 수 있게 정리했다.
+
+- 빠른 순서 6줄과 걸리는 시간: 12/21 실측 약 1시간 54분, [8]을 끄면 약 1시간 11분
+- 실행기 화면에서 누를 곳 1~10번(아래 그림), 접속 정보 넣기부터 결과 확인까지
+- 끊겼을 때 [이어 받기], 빨간 오류 문구 11개와 각각 할 일, 데이터 보호 방식
+
+![실행기 화면과 누를 곳](images/fig_runner_guide.png)
+
 <details>
 <summary><b>자세히: GPU 사용 확인(nvidia-smi)과 인스턴스 사용량</b></summary>
 
@@ -556,7 +564,7 @@ python3 run_secure.py start --quick    # 환경 점검용(작게)
 python run_secure.py decrypt <결과.enc> <풀 폴더>   # 내 PC에서 결과 풀기
 ```
 
-로컬 PC에서는 `LPM_Alice_GPU_Runner.exe`(소스 `alice_launcher.py`)가 위 과정을 ssh와 scp로 자동 진행한다.
+로컬 PC에서는 `LPM_Alice_GPU_Runner.exe`(소스 `alice_launcher.py`)가 위 과정을 ssh와 scp로 자동 진행한다. 화면 사용법은 [실행기 사용 설명서](docs/manual/runner_manual_ko.pdf)에 있다.
 
 <details>
 <summary><b>자세히: 파일 구성</b></summary>
@@ -577,6 +585,7 @@ python run_secure.py decrypt <결과.enc> <풀 폴더>   # 내 PC에서 결과 �
 | `results/` | 실행 결과 요약: 복원 요약, 로컬 비교표, 그림, 단계별 시간, 환경, nvidia-smi, 모델 버전 기록, 실행 로그 |
 | `notebooks/` | 실험별 실행 코드와 결과 표를 함께 보여 주는 노트북 7개(01~07). 5절 참고 |
 | `docs/screenshots/` | 실행 과정 캡처(민감 정보 가림) |
+| `docs/manual/runner_manual_ko.pdf` | 실행기 사용 설명서(7쪽, 누를 곳 그림, 오류 표) |
 
 이 저장소에 없는 것: 학습 데이터(가명화된 표), 암호화 묶음, 실행 파일(exe), 키와 접속 설정, 원래 단위 복원 대응표와 복원 스크립트. 따라서 코드는 구조와 흐름을 보여 주기 위한 것이고, 데이터 없이는 그대로 재실행되지 않는다.
 
